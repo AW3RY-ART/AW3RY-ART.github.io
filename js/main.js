@@ -1,3 +1,5 @@
+const siteRootUrl = new URL('../', document.currentScript.src);
+
 function aw3ryText(key, values) {
   return window.aw3ryI18n?.t(key, values) ?? key;
 }
@@ -127,11 +129,11 @@ function initMusicPlayer() {
 
   const tracks = [
     {
-      src: 'assets/music/SONG1.mp3',
+      src: new URL('assets/music/SONG1.mp3', siteRootUrl).href,
       author: 'https://pixabay.com/pl/music/pu%C5%82apka-elit-motion-trap-motion-619695/'
     },
     {
-      src: 'assets/music/SONG2.mp3',
+      src: new URL('assets/music/SONG2.mp3', siteRootUrl).href,
       author: 'https://pixabay.com/pl/music/orkiestrowy-dark-luxury-trap-beat-elegant-modern-amp-cinematic-612697/'
     }
   ];
@@ -889,7 +891,7 @@ function initFutureGoalStats() {
     window.requestAnimationFrame(tick);
   };
 
-  fetch('./data/social-stats.xml', { cache: 'no-store' })
+  fetch(new URL('data/social-stats.xml', siteRootUrl), { cache: 'no-store' })
     .then((response) => response.ok ? response.text() : null)
     .then((xmlText) => {
       if (!xmlText) return;
@@ -1029,7 +1031,9 @@ function initSmoothScrollActions() {
 
   if (logo) {
     logo.addEventListener('click', (event) => {
-      const isIndexPage = location.pathname.endsWith('/index.html') || location.pathname.endsWith('/');
+      const canonicalUrl = document.querySelector('link[rel="canonical"]')?.href;
+      const isIndexPage = location.pathname === '/' ||
+        (canonicalUrl !== undefined && new URL(canonicalUrl).pathname === '/');
       if (!isIndexPage) return;
       event.preventDefault();
       enableSmoothScroll();
