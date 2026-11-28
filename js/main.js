@@ -41,7 +41,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initNav();
   initMusicPlayer();
   initSiteSettings();
-  initLightModeSuggestion();
   initSmoothScrollActions();
   initWheelSmoothing();
   initAboutTextReveal();
@@ -96,92 +95,11 @@ function initSiteSettings() {
   syncControls();
 }
 
-function initLightModeSuggestion() {
-  const prompt = document.querySelector('#lightModePrompt');
-  const preferenceStore = window.aw3ryPreferences;
-  if (!prompt || !preferenceStore || !document.querySelector('.personal-home')) return;
-
-  const enableButton = prompt.querySelector('[data-light-mode-enable]');
-  const dismissButton = prompt.querySelector('[data-light-mode-dismiss]');
-  if (!enableButton || !dismissButton) return;
-
-  let dismissed = false;
-  let loadCompleted = document.readyState === 'complete';
-  let animationFrame = null;
-  let sampleStart = 0;
-  let sampleFrames = 0;
-
-  const stopFrameCheck = () => {
-    if (animationFrame !== null) {
-      window.cancelAnimationFrame(animationFrame);
-      animationFrame = null;
-    }
-  };
-  const showPrompt = () => {
-    if (dismissed || preferenceStore.get().lightModeEnabled) return;
-    prompt.hidden = false;
-    stopFrameCheck();
-  };
-  const checkFrameRate = (timestamp) => {
-    animationFrame = null;
-    if (dismissed || preferenceStore.get().lightModeEnabled) return;
-    if (document.hidden || !document.hasFocus()) {
-      sampleStart = 0;
-      sampleFrames = 0;
-      animationFrame = window.requestAnimationFrame(checkFrameRate);
-      return;
-    }
-
-    if (!sampleStart) sampleStart = timestamp;
-    sampleFrames += 1;
-    const sampleDuration = timestamp - sampleStart;
-    if (sampleDuration >= 1500) {
-      const framesPerSecond = sampleFrames * 1000 / sampleDuration;
-      sampleStart = timestamp;
-      sampleFrames = 0;
-      if (framesPerSecond < 30) {
-        showPrompt();
-        return;
-      }
-    }
-    animationFrame = window.requestAnimationFrame(checkFrameRate);
-  };
-
-  document.addEventListener('visibilitychange', () => {
-    sampleStart = 0;
-    sampleFrames = 0;
-  });
-
-  enableButton.addEventListener('click', () => {
-    dismissed = true;
-    stopFrameCheck();
-    prompt.hidden = true;
-    preferenceStore.save({ lightModeEnabled: true });
-  });
-  dismissButton.addEventListener('click', () => {
-    dismissed = true;
-    stopFrameCheck();
-    prompt.hidden = true;
-  });
-
-  window.addEventListener('load', () => {
-    loadCompleted = true;
-  }, { once: true });
-  window.setTimeout(() => {
-    if (!loadCompleted && document.readyState !== 'complete') showPrompt();
-  }, Math.max(0, 3000 - window.performance.now()));
-
-  if (preferenceStore.get().vfxEnabled && !preferenceStore.get().lightModeEnabled) {
-    animationFrame = window.requestAnimationFrame(checkFrameRate);
-  }
-}
-
 function initMusicPlayer() {
   const player = document.querySelector('.music-player');
   if (!player) return;
 
   const audio = player?.querySelector('.music-player-audio');
-  const visualizer = document.querySelector('.music-visualizer');
   const playButton = player?.querySelector('.music-player-toggle');
   const previousButton = player?.querySelector('.music-player-previous');
   const nextButton = player?.querySelector('.music-player-next');
@@ -195,13 +113,12 @@ function initMusicPlayer() {
   const authorLink = player?.querySelector('.music-player-author');
   const status = player?.querySelector('.music-player-status');
   const preferenceStore = window.aw3ryPreferences;
-  const canvasContext = visualizer?.getContext('2d');
   if (!preferenceStore) {
     console.error('Music player could not initialize because preference storage is unavailable.');
     return;
   }
   if (
-    !audio || !visualizer || !canvasContext || !playButton || !previousButton || !nextButton ||
+    !audio || !playButton || !previousButton || !nextButton ||
     !muteButton || !expandButton || !tiktokLink || !details || !volumeSlider || !authorLink || !status
   ) {
     console.error('Music player could not initialize because a required control is missing.');
@@ -221,10 +138,7 @@ function initMusicPlayer() {
   const savedPreferences = preferenceStore.get();
   let currentTrack = savedPreferences.track;
   let audioContext;
-  let analyser;
   let outputGain;
-  let frequencyData;
-  let visualizationFrame = null;
   let fadeInOnNextPlayback = true;
   audio.volume = savedPreferences.volume;
   audio.muted = savedPreferences.muted;
@@ -250,14 +164,6 @@ function initMusicPlayer() {
     }
     volumeSlider.value = String(audio.volume);
     volumeSlider.setAttribute('aria-valuetext', `${Math.round(audio.volume * 100)}%`);
-  };
-
-  const resizeVisualizer = () => {
-    const bounds = visualizer.getBoundingClientRect();
-    const pixelRatio = window.devicePixelRatio || 1;
-    visualizer.width = Math.round(bounds.width * pixelRatio);
-    visualizer.height = Math.round(bounds.height * pixelRatio);
-    canvasContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
   };
 
   const setExpanded = (isExpanded) => {
@@ -320,7 +226,6 @@ function initMusicPlayer() {
     const updateMusicVisibility = () => {
       const hasLeftHero = hero.getBoundingClientRect().bottom <= 0;
       player.classList.toggle('is-visible', hasLeftHero);
-      visualizer.classList.toggle('is-visible', hasLeftHero);
       if (!hasLeftHero) setExpanded(false);
     };
     let visibilityFrame = null;
@@ -337,65 +242,14 @@ function initMusicPlayer() {
     window.addEventListener('resize', scheduleVisibilityUpdate);
   }
 
-  const stopVisualizer = () => {
-    if (visualizationFrame !== null) {
-      window.cancelAnimationFrame(visualizationFrame);
-      visualizationFrame = null;
-    }
-    const bounds = visualizer.getBoundingClientRect();
-    canvasContext.clearRect(0, 0, bounds.width, bounds.height);
-  };
-
-  const drawVisualizer = () => {
-    visualizationFrame = null;
-    if (audio.paused || !analyser || !frequencyData) return;
-    analyser.getByteFrequencyData(frequencyData);
-
-    const { width, height } = visualizer.getBoundingClientRect();
-    const barCount = 40;
-    const centerX = width / 2;
-    const halfWidth = centerX;
-    const gap = Math.max(1, halfWidth * 0.006);
-    const barWidth = Math.max(2, (halfWidth - gap * (barCount - 1)) / barCount);
-    canvasContext.clearRect(0, 0, width, height);
-    canvasContext.fillStyle = '#fff';
-    for (let index = 0; index < barCount; index += 1) {
-      const frequencyIndex = Math.min(
-        frequencyData.length - 1,
-        Math.floor((index / barCount) ** 2 * frequencyData.length)
-      );
-      const value = frequencyData[frequencyIndex] / 255;
-      const barHeight = Math.max(2, value * height * 0.82);
-      const x = centerX + index * (barWidth + gap);
-      const y = height - barHeight;
-      canvasContext.fillRect(x, y, barWidth, barHeight);
-      canvasContext.fillRect(centerX - (index + 1) * barWidth - index * gap, y, barWidth, barHeight);
-    }
-    visualizationFrame = window.requestAnimationFrame(drawVisualizer);
-  };
-
-  const startVisualizer = () => {
-    if (
-      visualizationFrame === null &&
-      analyser &&
-      preferenceStore.get().visualizerEnabled
-    ) {
-      visualizationFrame = window.requestAnimationFrame(drawVisualizer);
-    }
-  };
-
   const startPlayback = async () => {
     status.textContent = '';
     try {
       if (!audioContext) {
         audioContext = new AudioContext();
-        analyser = audioContext.createAnalyser();
-        analyser.fftSize = 128;
-        frequencyData = new Uint8Array(analyser.frequencyBinCount);
         outputGain = audioContext.createGain();
         const source = audioContext.createMediaElementSource(audio);
-        source.connect(analyser);
-        analyser.connect(outputGain);
+        source.connect(outputGain);
         outputGain.connect(audioContext.destination);
       }
       if (audioContext.state === 'suspended') await audioContext.resume();
@@ -469,13 +323,6 @@ function initMusicPlayer() {
         audio.pause();
       }
     }
-    if (event.detail.changed.includes('visualizerEnabled')) {
-      if (event.detail.visualizerEnabled && !audio.paused) {
-        startVisualizer();
-      } else if (!event.detail.visualizerEnabled) {
-        stopVisualizer();
-      }
-    }
     if (event.detail.changed.includes('volume')) {
       audio.volume = event.detail.volume;
       updateVolumeControls();
@@ -483,11 +330,9 @@ function initMusicPlayer() {
   });
   audio.addEventListener('play', () => {
     updatePlaybackControls();
-    startVisualizer();
   });
   audio.addEventListener('pause', () => {
     updatePlaybackControls();
-    stopVisualizer();
   });
   audio.addEventListener('ended', () => selectTrack(currentTrack + 1, true));
   audio.addEventListener('error', () => {
@@ -495,9 +340,6 @@ function initMusicPlayer() {
     status.textContent = aw3ryText('common.music.loadFailed');
     updatePlaybackControls();
   });
-  window.addEventListener('resize', resizeVisualizer);
-
-  resizeVisualizer();
   updateVolumeControls();
   updatePlaybackControls();
   if (savedPreferences.musicEnabled) startPlayback();

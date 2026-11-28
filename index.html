@@ -116,16 +116,16 @@
       <a class="header-link header-link--right" href="gallery.html" aria-label="Open gallery" data-i18n="common.header.gallery" data-i18n-aria-label="common.header.galleryLabel">Gallery</a>
 
       <div class="header-side header-side--right">
+        <nav class="language-switch" aria-label="Wybór języka">
+          <button type="button" data-language="en" aria-pressed="false">ENG</button>
+          <button type="button" data-language="pl" aria-pressed="true">PL</button>
+        </nav>
         <a class="envelope-button" href="#contact" aria-label="Przejdź do kontaktu" data-i18n-aria-label="common.header.contact">
           <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1">
             <rect x="2" y="5" width="16" height="11" />
             <path d="M2.5 6 10 12 17.5 6" />
           </svg>
         </a>
-        <nav class="language-switch" aria-label="Wybór języka">
-          <button type="button" data-language="en" aria-pressed="false">ENG</button>
-          <button type="button" data-language="pl" aria-pressed="true">PL</button>
-        </nav>
       </div>
 
     </header>
@@ -141,10 +141,6 @@
 
         <section class="site-nav-settings" aria-labelledby="site-settings-title">
           <h2 id="site-settings-title" data-i18n="common.nav.settings">Ustawienia</h2>
-          <label class="site-setting-toggle" for="settingVisualizer">
-            <span data-i18n="common.settings.visualizer">Wizualizator</span>
-            <input id="settingVisualizer" type="checkbox" data-preference="visualizerEnabled">
-          </label>
           <label class="site-setting-toggle" for="settingMusic">
             <span data-i18n="common.settings.music">Muzyka</span>
             <input id="settingMusic" type="checkbox" data-preference="musicEnabled">
@@ -152,10 +148,6 @@
           <label class="site-setting-toggle" for="settingVfx">
             <span data-i18n="common.settings.vfx">Efekty wizualne</span>
             <input id="settingVfx" type="checkbox" data-preference="vfxEnabled">
-          </label>
-          <label class="site-setting-toggle" for="settingLightMode">
-            <span data-i18n="common.settings.light">Tryb Light — tylko hero</span>
-            <input id="settingLightMode" type="checkbox" data-preference="lightModeEnabled">
           </label>
           <label class="site-setting-volume" for="settingMusicVolume">
             <span data-i18n="common.settings.volume">Głośność muzyki</span>
@@ -193,17 +185,6 @@
 
       <a class="intro-link" href="#about" data-i18n="home.intro.link">Poznaj mnie</a>
   </main>
-  <aside class="light-mode-prompt" id="lightModePrompt" aria-labelledby="lightModePromptTitle" role="status" hidden>
-    <div>
-      <h2 id="lightModePromptTitle" data-i18n="home.light.title">Strona działa wolniej?</h2>
-      <p data-i18n="home.light.description">Możesz włączyć lżejszy widok: bez efektów, tylko z sekcją hero.</p>
-    </div>
-    <div class="light-mode-prompt-actions">
-      <button class="light-mode-prompt-enable" type="button" data-light-mode-enable data-i18n="home.light.enable">Włącz Light</button>
-      <button class="light-mode-prompt-dismiss" type="button" data-light-mode-dismiss data-i18n="home.light.dismiss">Nie teraz</button>
-    </div>
-  </aside>
-  <canvas class="music-visualizer" aria-hidden="true"></canvas>
   <aside class="music-player" aria-label="Music player" data-i18n-aria-label="common.music.player">
     <div class="music-player-details" id="musicPlayerDetails" aria-hidden="true" inert>
       <div class="music-player-details-content">

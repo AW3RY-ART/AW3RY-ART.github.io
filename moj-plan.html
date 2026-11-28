@@ -350,15 +350,6 @@
       animation-delay: 210ms;
     }
 
-    .plan-view.is-visible .plan-section-description .gallery-focus-event,
-    .plan-view.is-visible .plan-section-description #planSectionDescription {
-      animation: plan-description-enter 850ms cubic-bezier(.16, 1, .3, 1) 180ms both;
-    }
-
-    .plan-view.is-visible .plan-section-description #planSectionDescription {
-      animation-delay: 270ms;
-    }
-
     .plan-view.is-visible .plan-section-description.is-changing .gallery-focus-event,
     .plan-view.is-visible .plan-section-description.is-changing #planSectionDescription {
       animation: plan-stage-text-enter 620ms cubic-bezier(.16, 1, .3, 1) both;
@@ -380,11 +371,6 @@
 
     @keyframes plan-section-enter {
       from { opacity: 0; transform: translateX(-18px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    @keyframes plan-description-enter {
-      from { opacity: 0; transform: translateX(18px); }
       to { opacity: 1; transform: translateX(0); }
     }
 
@@ -497,8 +483,6 @@
       .gallery-hero-copy .gallery-title,
       .plan-view.is-visible .plan-view-brand,
       .plan-view.is-visible .plan-section-button,
-      .plan-view.is-visible .plan-section-description .gallery-focus-event,
-      .plan-view.is-visible .plan-section-description #planSectionDescription,
       .plan-view.is-visible .plan-section-description.is-changing .gallery-focus-event,
       .plan-view.is-visible .plan-section-description.is-changing #planSectionDescription {
         animation: none;
@@ -1257,10 +1241,6 @@
 
       <section class="site-nav-settings" aria-labelledby="site-settings-title">
         <h2 id="site-settings-title" data-i18n="common.nav.settings">Settings</h2>
-        <label class="site-setting-toggle" for="settingVisualizer">
-          <span data-i18n="common.settings.visualizer">Visualizer</span>
-          <input id="settingVisualizer" type="checkbox" data-preference="visualizerEnabled">
-        </label>
         <label class="site-setting-toggle" for="settingMusic">
           <span data-i18n="common.settings.music">Music</span>
           <input id="settingMusic" type="checkbox" data-preference="musicEnabled">
@@ -1335,7 +1315,7 @@
     <article class="plan-section-description" aria-live="polite">
       <p class="gallery-focus-eyebrow" data-i18n="plan.description.label">Opis etapu</p>
       <h2 class="gallery-focus-event" id="planSectionTitle" data-i18n="plan.section.1.title">FUNDAMENTY</h2>
-      <p id="planSectionDescription" data-i18n="plan.section.1.description">Rozwijaj się dzięki krótkim materiałom wideo, montażowi i klipowaniu. Doskonal umiejętności montażowe, buduj publiczność i kontakty, zdobywaj współprace z markami, a zarobione środki inwestuj w wyjazdy na wydarzenia i lepszą jakość produkcji.</p>
+      <p id="planSectionDescription" data-i18n="plan.section.1.description">Chcę się rozwijać dzięki krótkim materiałom wideo, montażowi i klipowaniu. Chcę doskonalić umiejętności montażowe, budować publiczność i kontakty, zdobywać współprace z markami, a zarobione środki inwestować w wyjazdy na wydarzenia i poprawę jakości produkcji.</p>
     </article>
   </section>
 
