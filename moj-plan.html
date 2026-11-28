@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0d0f">
+  <meta name="robots" content="index, follow">
+  <title data-i18n="meta.plan.title">Mój plan | AW3RY</title>
+  <meta name="description" content="Mój plan — AW3RY." data-i18n-content="meta.plan.description">
+  <meta name="author" content="Dawid Jagóra">
+  <meta name="publisher" content="AW3RY">
+  <link rel="canonical" href="https://aw3ry.art/moj-plan.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AW3RY.ART">
+  <meta property="og:locale" content="pl_PL" data-i18n-content="meta.locale">
+  <meta property="og:url" content="https://aw3ry.art/moj-plan.html">
+  <meta property="og:title" content="Mój plan | AW3RY" data-i18n-content="meta.plan.title">
+  <meta property="og:description" content="Mój plan — AW3RY." data-i18n-content="meta.plan.description">
+  <meta property="og:image" content="https://aw3ry.art/aw3ry.png">
+  <meta property="og:image:alt" content="AW3RY">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mój plan | AW3RY" data-i18n-content="meta.plan.title">
+  <meta name="twitter:description" content="Mój plan — AW3RY." data-i18n-content="meta.plan.description">
+  <meta name="twitter:image" content="https://aw3ry.art/aw3ry.png">
+  <meta name="twitter:image:alt" content="AW3RY">
+
+  <link rel="icon" href="/assets/favicon/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <script src="js/preferences.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Mój plan",
+    "url": "https://aw3ry.art/moj-plan.html",
+    "author": { "@type": "Person", "name": "Dawid Jagóra" },
+    "publisher": { "@type": "Organization", "name": "AW3RY" }
+  }
+  </script>
+  <style>
+    :root {
+      --gallery-gap: clamp(0.75rem, 1.5vw, 1.1rem);
+    }
+
+    body {
+      background: #0c0d0f;
+      color: #f3f2ef;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .gallery-shell {
+      width: 100%;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0;
+      background: transparent;
+      position: relative;
+      z-index: 0;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .gallery-shell main {
+      width: min(100%, 1220px);
+      height: 100%;
+      margin: 0 auto;
+      padding-left: clamp(1rem, 2vw, 2rem);
+      padding-right: clamp(1rem, 2vw, 2rem);
+    }
+
+    .gallery-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.2rem 0 2.2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: clamp(2rem, 5vw, 4rem);
+    }
+
+    .gallery-brand {
+      color: #f4f1eb;
+      font-family: 'Atavian', Arial, sans-serif;
+      font-size: clamp(1.5rem, 2vw, 2rem);
+      letter-spacing: -.05em;
+    }
+
+    .gallery-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 235, 0.78);
+    }
+
+    .gallery-nav a {
+      transition: opacity 180ms ease, color 180ms ease;
+      color: rgba(244, 241, 235, 0.78);
+    }
+
+    .gallery-nav a:hover {
+      opacity: 1;
+      color: #fff;
+    }
+
+    .gallery-hero {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      min-height: 100svh;
+      display: block;
+      margin: 0;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      background: #0c0d0f;
+      text-align: center;
+    }
+
+    .gallery-hero .hero-liquid-bg {
+      z-index: 1;
+      transition: filter 1.2s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .gallery-hero.is-cars-palette .hero-liquid-bg {
+      filter: hue-rotate(125deg) saturate(1.08);
+    }
+
+    .gallery-hero.is-fanarts-palette .hero-liquid-bg {
+      filter: hue-rotate(-105deg) saturate(1.08);
+    }
+
+    .gallery-hero > .gallery-infinite-grid {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      overflow: hidden;
+      background-color: rgba(5, 5, 5, .24);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 1.2s cubic-bezier(.16, 1, .3, 1), visibility 0s linear 1.2s, background-color 520ms ease;
+    }
+
+    .gallery-hero.is-grid-background > .gallery-infinite-grid {
+      background-color: #fff;
+      pointer-events: auto;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .gallery-infinite-grid.is-dragging {
+      cursor: grabbing;
+    }
+
+    .gallery-grid-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: grid;
+      grid-template-columns: repeat(3, max-content);
+      grid-template-rows: repeat(3, max-content);
+      transform-origin: top left;
+    }
+
+    .gallery-grid-track.is-centering {
+      transition: transform 620ms cubic-bezier(.16, 1, .3, 1);
+      will-change: transform;
+    }
+
+    .gallery-infinite-grid.is-dragging .gallery-grid-track {
+      will-change: transform;
+    }
+
+    .gallery-grid-reel {
+      display: grid;
+      --gallery-grid-tile-size: clamp(112px, 14vw, 190px);
+      --gallery-grid-gap: clamp(1rem, 2.4vw, 2rem);
+      grid-template-columns: repeat(6, var(--gallery-grid-tile-size));
+      grid-auto-rows: var(--gallery-grid-tile-size);
+      gap: var(--gallery-grid-gap);
+      padding: 0 var(--gallery-grid-gap) var(--gallery-grid-gap) 0;
+    }
+
+    .gallery-grid-tile {
+      display: grid;
+      position: relative;
+      z-index: 0;
+      box-sizing: border-box;
+      width: var(--gallery-grid-tile-size);
+      height: var(--gallery-grid-tile-size);
+      place-items: center;
+      overflow: hidden;
+      background: transparent;
+      aspect-ratio: 1;
+      transition: transform 420ms cubic-bezier(.16, 1, .3, 1), opacity 300ms ease;
+    }
+
+    .gallery-infinite-grid.has-focused-tile .gallery-grid-tile:not(.is-focused) {
+      opacity: .48;
+    }
+
+    .gallery-grid-tile.is-focused {
+      z-index: 2;
+      transform: scale(1.55);
+    }
+
+    .gallery-focus-meta {
+      position: absolute;
+      z-index: 4;
+      inset: 0;
+      color: #171717;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(18px);
+      pointer-events: none;
+      transition: opacity 480ms ease, transform 620ms cubic-bezier(.16, 1, .3, 1), visibility 0s linear 480ms;
+    }
+
+    .gallery-focus-meta.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+      transition-delay: 0s;
+    }
+
+    .gallery-focus-brand {
+      position: absolute;
+      top: clamp(2.5rem, 7vh, 5rem);
+      left: 50%;
+      transform: translateX(-50%);
+      color: inherit;
+      font-family: 'Ashing', 'Brush Script MT', cursive;
+      font-size: clamp(2rem, 3.2vw, 3rem);
+      line-height: .9;
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+
+    .gallery-focus-caption {
+      position: absolute;
+      top: 50%;
+      right: clamp(2rem, 7vw, 7rem);
+      width: min(30vw, 360px);
+      margin: 0;
+      padding: 0;
+      text-align: left;
+      transform: translateY(-50%);
+    }
+
+    .gallery-focus-eyebrow {
+      margin: 0 0 .75rem;
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(23,23,23,.56);
+    }
+
+    .gallery-focus-event {
+      margin: 0;
+      font-family: 'Atavian', Arial, sans-serif;
+      font-size: clamp(2rem, 4vw, 4rem);
+      font-weight: 400;
+      line-height: .9;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .gallery-focus-image {
+      margin: 1rem 0 0;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(23,23,23,.62);
+    }
+
+    .gallery-focus-filename {
+      margin: .45rem 0 0;
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      color: rgba(23,23,23,.48);
+    }
+
+    .plan-view {
+      position: fixed;
+      z-index: 1000;
+      inset: 0;
+      overflow: hidden;
+      background: #fff;
+      color: #171717;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 480ms ease, visibility 0s linear 480ms;
+    }
+
+    .plan-view.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition-delay: 0s;
+    }
+
+    .plan-view > .language-switch {
+      position: absolute;
+      z-index: 1;
+      top: clamp(2.5rem, 7vh, 5rem);
+      right: clamp(1.25rem, 4vw, 4rem);
+      color: #171717;
+    }
+
+    .gallery-hero-copy .gallery-title {
+      animation: plan-title-enter 1100ms cubic-bezier(.16, 1, .3, 1) 180ms both;
+    }
+
+    .plan-view.is-visible .plan-view-brand {
+      animation: plan-brand-enter 700ms cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    .plan-view.is-visible .plan-section-button {
+      animation: plan-section-enter 760ms cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    .plan-view.is-visible .plan-section-button:nth-child(2) {
+      animation-delay: 70ms;
+    }
+
+    .plan-view.is-visible .plan-section-button:nth-child(3) {
+      animation-delay: 140ms;
+    }
+
+    .plan-view.is-visible .plan-section-button:nth-child(4) {
+      animation-delay: 210ms;
+    }
+
+    .plan-view.is-visible .plan-section-description .gallery-focus-event,
+    .plan-view.is-visible .plan-section-description #planSectionDescription {
+      animation: plan-description-enter 850ms cubic-bezier(.16, 1, .3, 1) 180ms both;
+    }
+
+    .plan-view.is-visible .plan-section-description #planSectionDescription {
+      animation-delay: 270ms;
+    }
+
+    .plan-view.is-visible .plan-section-description.is-changing .gallery-focus-event,
+    .plan-view.is-visible .plan-section-description.is-changing #planSectionDescription {
+      animation: plan-stage-text-enter 620ms cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    .plan-view.is-visible .plan-section-description.is-changing #planSectionDescription {
+      animation-delay: 90ms;
+    }
+
+    @keyframes plan-title-enter {
+      from { opacity: 0; filter: blur(12px); transform: translateY(24px) scale(1.025); }
+      to { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+    }
+
+    @keyframes plan-brand-enter {
+      from { opacity: 0; transform: translate(-50%, -12px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    @keyframes plan-section-enter {
+      from { opacity: 0; transform: translateX(-18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes plan-description-enter {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes plan-stage-text-enter {
+      from { opacity: 0; filter: blur(7px); transform: translateY(14px); }
+      to { opacity: 1; filter: blur(0); transform: translateY(0); }
+    }
+
+    .plan-view-brand {
+      position: absolute;
+      top: clamp(2.5rem, 7vh, 5rem);
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Ashing', 'Brush Script MT', cursive;
+      font-size: clamp(2rem, 3.2vw, 3rem);
+      line-height: .9;
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+
+    .plan-section-list {
+      position: absolute;
+      top: 50%;
+      left: clamp(2rem, 7vw, 7rem);
+      display: grid;
+      gap: clamp(.95rem, 2.5vh, 1.7rem);
+      transform: translateY(-50%);
+    }
+
+    .plan-section-button {
+      display: grid;
+      grid-template-columns: 2ch minmax(0, 1fr);
+      align-items: baseline;
+      gap: .7rem;
+      width: min(42vw, 600px);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: rgba(23,23,23,.48);
+      font-family: 'Atavian', Arial, sans-serif;
+      font-size: clamp(1.35rem, 2.4vw, 2.5rem);
+      line-height: .95;
+      --cursor-shift-x: 0px;
+      --cursor-shift-y: 0px;
+      --active-shift-x: 0px;
+      translate:
+        calc(var(--cursor-shift-x) + var(--active-shift-x))
+        var(--cursor-shift-y);
+      text-align: left;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 220ms ease, opacity 220ms ease, translate 280ms cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .plan-section-button:hover,
+    .plan-section-button:focus-visible,
+    .plan-section-button[aria-pressed='true'] {
+      color: #171717;
+    }
+
+    .plan-section-button[aria-pressed='true'] {
+      --active-shift-x: 8px;
+    }
+
+    .plan-section-button:focus-visible {
+      outline: 1px solid currentColor;
+      outline-offset: 6px;
+    }
+
+    .plan-section-description {
+      position: absolute;
+      top: 36%;
+      right: clamp(2rem, 7vw, 7rem);
+      width: min(30vw, 360px);
+    }
+
+    .plan-section-description p {
+      margin: 1rem 0 0;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      line-height: 1.7;
+      color: rgba(23,23,23,.62);
+    }
+
+    html.plan-view-open .site-header,
+    html.plan-view-open .site-nav {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @media (max-width: 680px) {
+      .plan-section-list {
+        left: 1.25rem;
+        gap: 1.4rem;
+      }
+
+      .plan-section-button {
+        font-size: clamp(1rem, 4vw, 1.5rem);
+      }
+
+      .plan-section-description {
+        top: 34%;
+        right: 1.25rem;
+        width: 43vw;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gallery-hero-copy .gallery-title,
+      .plan-view.is-visible .plan-view-brand,
+      .plan-view.is-visible .plan-section-button,
+      .plan-view.is-visible .plan-section-description .gallery-focus-event,
+      .plan-view.is-visible .plan-section-description #planSectionDescription,
+      .plan-view.is-visible .plan-section-description.is-changing .gallery-focus-event,
+      .plan-view.is-visible .plan-section-description.is-changing #planSectionDescription {
+        animation: none;
+      }
+
+      .plan-section-button {
+        transition: color 1ms linear;
+      }
+    }
+
+    .gallery-hero > .gallery-infinite-grid.has-focused-tile {
+      background-color: #fff;
+    }
+
+    .gallery-grid-tile img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      object-fit: contain;
+      object-position: center;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .gallery-hero.is-grid-background > .gallery-infinite-grid {
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
+    .gallery-hero-copy,
+    .gallery-hero .media-controls,
+    .gallery-hero > .sound-button {
+      transition: opacity 600ms ease, visibility 0s linear;
+    }
+
+    .gallery-hero.is-grid-background .gallery-hero-copy,
+    .gallery-hero.is-grid-background .media-controls,
+    .gallery-hero.is-grid-background > .sound-button {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition-delay: 0s, 600ms;
+    }
+
+    .site-header {
+      transition: background-color 760ms cubic-bezier(.16, 1, .3, 1),
+        color 760ms cubic-bezier(.16, 1, .3, 1),
+        box-shadow 760ms cubic-bezier(.16, 1, .3, 1),
+        backdrop-filter 760ms cubic-bezier(.16, 1, .3, 1),
+        border-color 760ms cubic-bezier(.16, 1, .3, 1),
+        opacity 600ms ease,
+        transform 600ms ease,
+        visibility 0s linear;
+    }
+
+    html.gallery-grid-background .site-header {
+      opacity: 0;
+      transform: translateY(-14px);
+      visibility: hidden;
+      pointer-events: none;
+      animation: none;
+      transition-delay: 0s, 0s, 0s, 0s, 0s, 0s, 0s, 600ms;
+    }
+
+    html.gallery-grid-background .site-nav {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gallery-hero .hero-liquid-bg,
+      .gallery-hero > .gallery-infinite-grid,
+      .gallery-focus-meta,
+      .gallery-hero-copy,
+      .gallery-hero .media-controls,
+      .gallery-hero > .sound-button,
+      .site-header,
+      .gallery-grid-tile,
+      .gallery-grid-track.is-centering {
+        transition: none;
+      }
+
+      .gallery-panel--showcase::before,
+      .gallery-panel--showcase::after {
+        animation: none;
+        opacity: 0;
+      }
+
+      .gallery-panel--contact[open] {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .gallery-grid-reel {
+        --gallery-grid-tile-size: clamp(84px, 21vw, 120px);
+        --gallery-grid-gap: clamp(.75rem, 3vw, 1.1rem);
+        grid-template-columns: repeat(4, var(--gallery-grid-tile-size));
+      }
+
+      .gallery-focus-meta {
+        inset: 0;
+      }
+
+      .gallery-focus-caption {
+        right: 1rem;
+        width: 35vw;
+      }
+
+      .gallery-focus-brand {
+        font-size: clamp(1.5rem, 6vw, 2rem);
+      }
+
+      .gallery-focus-event {
+        font-size: clamp(1.25rem, 5vw, 2rem);
+      }
+    }
+
+    .gallery-hero-copy {
+      position: absolute;
+      z-index: 10;
+      top: 50%;
+      left: 50%;
+      width: min(90vw, 700px);
+      text-align: center;
+      transform: translate(-50%, -50%);
+    }
+
+    .gallery-kicker {
+      margin: 0 0 0.7rem;
+    }
+
+    .gallery-bottom-nav {
+      position: fixed;
+      z-index: 1001;
+      bottom: clamp(36px, 5vh, 58px);
+      left: 50%;
+      display: flex;
+      justify-content: center;
+      width: min(260px, calc(100vw - 48px));
+      transform: translateX(-50%);
+    }
+
+    .gallery-bottom-nav a {
+      position: relative;
+      display: block;
+      width: 100%;
+      margin: 0 auto;
+      padding: 10px 10px 9px;
+      background: #f7f7f7;
+      color: #202020;
+      font-family: 'Atavian', Arial, sans-serif;
+      font-size: 9px;
+      line-height: 1.1;
+      letter-spacing: .04em;
+      text-align: center;
+      text-transform: uppercase;
+      translate: var(--magnet-x, 0px) var(--magnet-y, 0px);
+      transition: width 420ms cubic-bezier(.16, 1, .3, 1), padding 420ms cubic-bezier(.16, 1, .3, 1), opacity 260ms ease, translate 560ms cubic-bezier(.22, 1.35, .36, 1), transform 220ms ease, background-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
+      will-change: translate;
+    }
+
+    .gallery-bottom-nav a span {
+      display: inline-block;
+      transition: opacity 220ms ease, transform 320ms cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .gallery-return-label {
+      position: absolute;
+      inset: 50% 0 auto;
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .gallery-bottom-nav a.is-selected {
+      width: min(120px, 100%);
+      padding: 8px 10px;
+      background: #202020;
+      color: #f7f5f0;
+      opacity: .72;
+    }
+
+    .gallery-bottom-nav a.is-selected .gallery-start-label {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+
+    .gallery-bottom-nav a.is-selected .gallery-return-label {
+      opacity: 1;
+      transform: translateY(-50%);
+    }
+
+    .gallery-bottom-nav a:hover,
+    .gallery-bottom-nav a:focus-visible {
+      background: #214536;
+      color: #f7f5f0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
+      translate: var(--magnet-x, 0px) calc(var(--magnet-y, 0px) - 3px);
+    }
+
+    .gallery-bottom-nav a:focus-visible {
+      outline: 2px solid #f7f7f7;
+      outline-offset: 3px;
+    }
+
+    .gallery-bottom-nav a:active {
+      background: #193629;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, .22);
+      transform: scale(.98);
+    }
+
+    .gallery-bottom-nav a.is-magnetized {
+      transition: width 420ms cubic-bezier(.16, 1, .3, 1), padding 420ms cubic-bezier(.16, 1, .3, 1), opacity 260ms ease, translate 110ms ease-out, transform 220ms ease, background-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .gallery-bottom-nav a.is-selected:hover,
+    .gallery-bottom-nav a.is-selected:focus-visible {
+      background: #202020;
+      color: #f7f5f0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .2);
+      opacity: 1;
+    }
+
+    .gallery-bottom-nav a.is-photo-locked,
+    .gallery-bottom-nav a.is-photo-locked:hover,
+    .gallery-bottom-nav a.is-photo-locked:focus-visible {
+      background: #090909;
+      color: #fff;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, .28);
+      opacity: 1;
+    }
+
+    .cars-section,
+    .fanarts-section {
+      background: #0d0d0d;
+    }
+
+    .cars-section {
+      padding-top: clamp(1rem, 4vw, 3rem);
+    }
+
+    .fanarts-section {
+      padding: clamp(4rem, 8vw, 7rem) 0;
+      text-align: center;
+    }
+
+    .fanarts-title {
+      margin: 0 0 clamp(2rem, 4vw, 3rem);
+      color: #f4f1eb;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      line-height: .92;
+      letter-spacing: -.075em;
+      text-transform: uppercase;
+    }
+
+    .fanarts-image {
+      width: min(100%, 760px);
+      max-height: 78svh;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .closing-atmosphere {
+      background: #0d0d0d;
+    }
+
+    .gallery-panel {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      max-height: none;
+      margin: 0;
+      padding: clamp(4.5rem, 8vh, 6rem) clamp(1rem, 4vw, 3rem) 3rem;
+      overflow: auto;
+      border: 0;
+      background: #0d0d0d;
+      color: #f4f1eb;
+    }
+
+    .gallery-panel::backdrop {
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(8px);
+    }
+
+    .gallery-panel--showcase {
+      background: #f2f2f2;
+      color: #171717;
+    }
+
+    .gallery-panel--showcase::backdrop {
+      background: #fff;
+      animation: gallery-white-backdrop 1.35s cubic-bezier(.16, 1, .3, 1) forwards;
+    }
+
+    .gallery-panel--showcase::after {
+      position: absolute;
+      z-index: 30;
+      inset: 0;
+      content: "";
+      background: #fff;
+      pointer-events: none;
+      animation: gallery-white-reveal 1.35s cubic-bezier(.16, 1, .3, 1) forwards;
+    }
+
+    .gallery-panel--showcase .gallery-infinite-grid {
+      z-index: 0;
+    }
+
+    .gallery-panel--showcase > *:not(.gallery-infinite-grid) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .gallery-panel--showcase .gallery-panel-close {
+      position: sticky;
+    }
+
+    .gallery-panel--showcase .cars-section,
+    .gallery-panel--showcase .fanarts-section {
+      background: transparent;
+    }
+
+    .gallery-panel--showcase .gallery-mode-label,
+    .gallery-panel--showcase .gallery-current-mode,
+    .gallery-panel--showcase .gallery-filter,
+    .gallery-panel--showcase .fanarts-title {
+      color: #171717;
+    }
+
+    .gallery-panel--showcase .gallery-filter.is-active {
+      color: #171717;
+    }
+
+    .gallery-panel--showcase .gallery-show-more {
+      border-color: rgba(0,0,0,.3);
+      color: #171717;
+    }
+
+    .gallery-panel--showcase .gallery-show-more:hover,
+    .gallery-panel--showcase .gallery-show-more:focus-visible {
+      border-color: #171717;
+      background: #171717;
+      color: #fff;
+    }
+
+    .gallery-panel--showcase .gallery-panel-close {
+      border-color: rgba(0,0,0,.24);
+      background: rgba(255,255,255,.8);
+      color: #171717;
+    }
+
+    .gallery-panel--contact[open] {
+      animation: gallery-contact-fade 750ms ease-out both;
+    }
+
+    @keyframes gallery-white-backdrop {
+      0%, 45% { background: #fff; }
+      100% { background: rgba(0,0,0,.72); }
+    }
+
+    @keyframes gallery-white-reveal {
+      0%, 45% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes gallery-contact-fade {
+      from {
+        opacity: 0;
+      }
+      to { opacity: 1; }
+    }
+
+    .gallery-panel-close {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: block;
+      margin: 0 0 1.5rem auto;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(13,13,13,0.8);
+      color: #f4f1eb;
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .gallery-panel-close:hover,
+    .gallery-panel-close:focus-visible {
+      border-color: #f4f1eb;
+    }
+
+    .gallery-mode-label {
+      width: min(100%, 1220px);
+      margin: 0 auto 1.2rem;
+      padding: 0 clamp(1.2rem, 2vw, 2rem);
+      color: rgba(244, 241, 235, 0.7);
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .gallery-filter-section {
+      padding: clamp(4rem, 9vh, 7rem) 0 clamp(2.5rem, 6vh, 4.5rem);
+    }
+
+    .gallery-current-mode {
+      width: min(100%, 1220px);
+      display: block;
+      margin: 0 auto;
+      padding: 0 clamp(1.2rem, 2vw, 2rem);
+      color: #f4f1eb;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(2.5rem, 4.8vw, 5.2rem);
+      line-height: .92;
+      letter-spacing: -.075em;
+      font-weight: 600;
+      text-transform: uppercase;
+      text-align: center;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    .gallery-current-mode .about-title-line {
+      display: block;
+    }
+
+    .gallery-filter-title-word {
+      display: inline-block;
+      vertical-align: top;
+    }
+
+    .gallery-filter-title-word-inner {
+      display: inline-block;
+    }
+
+    .gallery-current-mode.is-reveal-ready .gallery-filter-title-word-inner {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(-110%);
+    }
+
+    .gallery-current-mode.is-revealed .gallery-filter-title-word-inner {
+      animation: gallery-filter-word-reveal 1.1s cubic-bezier(.16, 1, .3, 1) both;
+      animation-delay: calc(var(--gallery-filter-word-index, 0) * 90ms);
+    }
+
+    @keyframes gallery-filter-word-reveal {
+      from {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(-110%);
+      }
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+    }
+
+    .gallery-current-mode.is-changing {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .gallery-filter-bar {
+      width: min(100%, 1220px);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: clamp(2.5rem, 5vh, 4rem) auto 0;
+      padding: 1.2rem clamp(1.2rem, 2vw, 2rem) 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      scroll-margin-top: 110px;
+      justify-content: center;
+    }
+
+    .gallery-grid {
+      scroll-margin-top: 110px;
+    }
+
+    .gallery-filter {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2rem;
+      padding: 0.2rem 0;
+      background: transparent;
+      border: none;
+      color: rgba(244, 241, 235, 0.62);
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      transition: color 180ms ease;
+    }
+
+    .gallery-filter::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -0.35rem;
+      height: 1px;
+      background: rgba(255,255,255,0.7);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 220ms ease;
+    }
+
+    .gallery-filter:hover,
+    .gallery-filter:focus-visible {
+      color: rgba(255,255,255,0.96);
+    }
+
+    .gallery-filter.is-active {
+      color: #fff;
+    }
+
+    .gallery-filter.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .gallery-title {
+      margin: 0;
+    }
+
+    .gallery-grid {
+      width: min(100%, 1220px);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.1rem, 2vw, 2rem);
+      margin: 0 auto;
+      justify-items: center;
+      opacity: 1;
+      filter: blur(0);
+      transform: scale(1);
+      transition: opacity 260ms ease, filter 260ms ease, transform 260ms ease;
+    }
+
+    .gallery-grid.is-transitioning {
+      opacity: 0.12;
+      filter: blur(12px) brightness(0.75);
+      transform: scale(0.985);
+      transition: opacity 500ms ease 110ms, filter 500ms ease 110ms, transform 500ms ease 110ms;
+    }
+
+    .gallery-load-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin: clamp(2.5rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 6rem);
+    }
+
+    .gallery-show-more {
+      min-height: 3rem;
+      padding: 0.85rem 1.4rem;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: transparent;
+      color: #f4f1eb;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+    }
+
+    .gallery-show-more:hover,
+    .gallery-show-more:focus-visible {
+      border-color: #f4f1eb;
+      background: #f4f1eb;
+      color: #171717;
+    }
+
+    .closing-atmosphere .site-footer {
+      padding-top: 0.9rem;
+      padding-bottom: 1rem;
+    }
+
+    .gallery-item {
+      animation: gallery-item-reveal 800ms cubic-bezier(.16, 1, .3, 1) both;
+      animation-delay: calc(var(--gallery-item-index, 0) * 70ms);
+    }
+
+    @keyframes gallery-item-reveal {
+      from { opacity: 0; translate: 0 28px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+
+    .gallery-item {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      background: #121212;
+      border: 1px solid rgba(255,255,255,0.08);
+      text-decoration: none;
+      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+      margin: 0;
+      padding: 0;
+      aspect-ratio: 3 / 4;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.18);
+      box-shadow: 0 18px 34px rgba(0,0,0,0.18);
+    }
+
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.08) saturate(.72) brightness(.9) grayscale(.1);
+      aspect-ratio: 3 / 4;
+      margin: 0;
+      border: 0;
+      scale: 1.15;
+      translate: 0 var(--gallery-parallax-y, 0px);
+      transition: translate 120ms linear, scale 700ms cubic-bezier(.16, 1, .3, 1), filter 700ms ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.02);
+      filter: contrast(1.12) saturate(.8) brightness(.96) grayscale(0);
+    }
+
+    .gallery-label {
+      position: absolute;
+      left: 1rem;
+      bottom: 1rem;
+      padding: 0.5rem 0.7rem;
+      background: rgba(15,15,15,0.7);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #f4f1eb;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-family: Arial, sans-serif;
+      backdrop-filter: blur(10px);
+    }
+
+    @media (max-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .gallery-topbar {
+        display: block;
+      }
+
+      .gallery-nav {
+        margin-top: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-bottom-nav a {
+        padding: 12px 14px 11px;
+        border: 1px solid rgba(17, 17, 17, 0.12);
+        font-size: 9px;
+        letter-spacing: .12em;
+      }
+
+      .gallery-bottom-nav a.is-selected {
+        padding: 8px 10px;
+      }
+
+      .gallery-bottom-nav {
+        width: min(68vw, 300px);
+      }
+
+      .gallery-bottom-nav a:hover,
+      .gallery-bottom-nav a:focus-visible {
+        translate: var(--magnet-x, 0px) calc(var(--magnet-y, 0px) - 3px);
+      }
+
+      .gallery-item,
+      .gallery-item img {
+        aspect-ratio: 1.05;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gallery-item {
+        animation: none;
+      }
+
+      .gallery-current-mode.is-reveal-ready .gallery-filter-title-word-inner {
+        opacity: 1;
+        filter: none;
+        transform: none;
+      }
+
+      .gallery-current-mode.is-revealed .gallery-filter-title-word-inner {
+        animation: none;
+      }
+
+      .gallery-item img {
+        transform: none;
+        scale: none;
+        translate: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-loader" aria-hidden="true">
+    <div class="page-loader-brand" data-i18n="plan.hero.title">Mój plan</div>
+  </div>
+
+  <header class="site-header" aria-label="Site header" data-i18n-aria-label="error.header">
+    <div class="header-side header-side--left">
+      <button class="menu-button" id="menuToggle" type="button" aria-label="Open menu" data-i18n-aria-label="common.menu.open" aria-expanded="false" aria-controls="siteNav">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <a class="header-link header-link--left" href="moj-plan.html" aria-label="Future" data-i18n="common.header.future" data-i18n-aria-label="common.header.future">Future</a>
+
+    <a class="logo" href="index.html" aria-label="AW3RY home" data-i18n-aria-label="common.header.home">AW3RY</a>
+
+    <a class="header-link header-link--right" href="gallery.html" aria-label="Open gallery" data-i18n="common.header.gallery" data-i18n-aria-label="common.header.galleryLabel">Gallery</a>
+
+    <div class="header-side header-side--right">
+      <nav class="language-switch" aria-label="Wybór języka">
+        <button type="button" data-language="en" aria-pressed="false">ENG</button>
+        <button type="button" data-language="pl" aria-pressed="true">PL</button>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="site-nav" id="siteNav" aria-label="Main navigation" data-i18n-aria-label="common.nav.main">
+    <div class="site-nav-panel">
+      <a href="index.html#top" style="--i:0" data-i18n="common.nav.home">Home</a>
+      <a href="gallery.html" style="--i:1" data-i18n="common.nav.gallery">Gallery</a>
+      <a href="moj-plan.html" aria-current="page" style="--i:2" data-i18n="common.nav.plan">Mój plan</a>
+
+      <section class="site-nav-settings" aria-labelledby="site-settings-title">
+        <h2 id="site-settings-title" data-i18n="common.nav.settings">Settings</h2>
+        <label class="site-setting-toggle" for="settingVisualizer">
+          <span data-i18n="common.settings.visualizer">Visualizer</span>
+          <input id="settingVisualizer" type="checkbox" data-preference="visualizerEnabled">
+        </label>
+        <label class="site-setting-toggle" for="settingMusic">
+          <span data-i18n="common.settings.music">Music</span>
+          <input id="settingMusic" type="checkbox" data-preference="musicEnabled">
+        </label>
+        <label class="site-setting-toggle" for="settingVfx">
+          <span data-i18n="common.settings.vfx">VFX</span>
+          <input id="settingVfx" type="checkbox" data-preference="vfxEnabled">
+        </label>
+        <label class="site-setting-volume" for="settingMusicVolume">
+          <span data-i18n="common.settings.volume">Music volume</span>
+          <input id="settingMusicVolume" type="range" min="0" max="1" step="0.01" data-preference="volume">
+        </label>
+      </section>
+
+      <div class="site-nav-footer" style="--i:4">
+        <a href="index.html#top">© 2026 AW3RY / Dawid, Łódź.</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="gallery-shell" id="top">
+    <main>
+      <section class="gallery-hero hero personal-home" aria-labelledby="gallery-title">
+        <div class="hero-liquid-bg" aria-hidden="true">
+          <canvas class="hero-flow-canvas"></canvas>
+        </div>
+        <div class="media-controls" aria-label="Media controls" data-i18n-aria-label="common.media.controls">
+          <button class="media-button play-button" type="button" aria-label="Pause animation" data-i18n-aria-label="common.media.pause" aria-pressed="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <path class="pause-icon" d="M6.5 4v12M13.5 4v12" />
+              <path class="play-icon" d="m7 4.5 8 5.5-8 5.5z" />
+            </svg>
+          </button>
+        </div>
+
+        <button class="media-button sound-button" type="button" aria-label="Unmute sound" data-i18n-aria-label="common.sound.unmute" aria-pressed="true">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8v4h3l4 3V5L6 8H3z" />
+            <path class="sound-wave" d="M13 8.5c1 1 1 2 0 3M15 6.5c2 2 2 5 0 7" />
+            <path class="sound-slash" d="m14 8.5 4 4M18 8.5l-4 4" />
+          </svg>
+        </button>
+
+        <div class="gallery-hero-copy">
+          <h1 id="gallery-title" class="gallery-title" data-i18n="plan.hero.title">Mój plan</h1>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <nav class="gallery-bottom-nav" aria-label="Nawigacja planu" data-i18n-aria-label="plan.bottomNav">
+    <a href="#plan" id="planViewToggle" aria-label="Poznaj mój plan" data-i18n-aria-label="plan.button.open" aria-controls="planView" aria-expanded="false">
+      <span class="gallery-start-label" data-i18n="plan.button.open">Poznaj mój plan</span>
+      <span class="gallery-return-label" aria-hidden="true" data-i18n="plan.button.return">Powrót</span>
+    </a>
+  </nav>
+
+  <section class="plan-view" id="planView" aria-label="Sekcje mojego planu" data-i18n-aria-label="plan.view.label" aria-hidden="true">
+    <div class="plan-view-brand" aria-hidden="true">AW3RY</div>
+    <nav class="language-switch" aria-label="Wybór języka">
+      <button type="button" data-language="en" aria-pressed="false">ENG</button>
+      <button type="button" data-language="pl" aria-pressed="true">PL</button>
+    </nav>
+    <nav class="plan-section-list" aria-label="Wybierz sekcję" data-i18n-aria-label="plan.nav.label">
+      <button class="plan-section-button" type="button" data-plan-section="1" aria-pressed="true"><span>01</span><span data-i18n="plan.section.1.nav">FUNDAMENTY</span></button>
+      <button class="plan-section-button" type="button" data-plan-section="2" aria-pressed="false"><span>02</span><span data-i18n="plan.section.2.nav">ŚWIAT TWÓRCÓW</span></button>
+      <button class="plan-section-button" type="button" data-plan-section="3" aria-pressed="false"><span>03</span><span data-i18n="plan.section.3.nav">SPOŁECZNOŚĆ</span></button>
+      <button class="plan-section-button" type="button" data-plan-section="4" aria-pressed="false"><span>04</span><span data-i18n="plan.section.4.nav">ROZWÓJ</span></button>
+    </nav>
+    <article class="plan-section-description" aria-live="polite">
+      <p class="gallery-focus-eyebrow" data-i18n="plan.description.label">Opis etapu</p>
+      <h2 class="gallery-focus-event" id="planSectionTitle" data-i18n="plan.section.1.title">FUNDAMENTY</h2>
+      <p id="planSectionDescription" data-i18n="plan.section.1.description">Rozwijaj się dzięki krótkim materiałom wideo, montażowi i klipowaniu. Doskonal umiejętności montażowe, buduj publiczność i kontakty, zdobywaj współprace z markami, a zarobione środki inwestuj w wyjazdy na wydarzenia i lepszą jakość produkcji.</p>
+    </article>
+  </section>
+
+  <script src="js/language.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const planHero = document.querySelector('.gallery-hero');
+    const planPlayButton = planHero?.querySelector('.play-button');
+    const planView = document.getElementById('planView');
+    const planViewToggle = document.getElementById('planViewToggle');
+    const planSectionTitle = document.getElementById('planSectionTitle');
+    const planSectionArticle = planView.querySelector('.plan-section-description');
+    const planSectionDescription = document.getElementById('planSectionDescription');
+    let planAnimationPausedByUser = false;
+
+    const animatePlanSectionChange = () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      planSectionArticle.classList.remove('is-changing');
+      void planSectionArticle.offsetWidth;
+      planSectionArticle.classList.add('is-changing');
+    };
+
+    planSectionArticle.addEventListener('animationend', (event) => {
+      if (event.target === planSectionDescription && event.animationName === 'plan-stage-text-enter') {
+        planSectionArticle.classList.remove('is-changing');
+      }
+    });
+
+    const setPlanViewOpen = (isOpen) => {
+      planView.classList.toggle('is-visible', isOpen);
+      planView.setAttribute('aria-hidden', String(!isOpen));
+      planViewToggle.classList.toggle('is-selected', isOpen);
+      planViewToggle.setAttribute('aria-expanded', String(isOpen));
+      planViewToggle.setAttribute(
+        'aria-label',
+        window.aw3ryI18n.t(isOpen ? 'plan.button.close' : 'plan.button.open')
+      );
+      planHero.classList.toggle('is-animation-paused', isOpen || planAnimationPausedByUser);
+    };
+
+    planViewToggle.addEventListener('click', (event) => {
+      event.preventDefault();
+      setPlanViewOpen(!planView.classList.contains('is-visible'));
+    });
+
+    const planSectionButtons = Array.from(planView.querySelectorAll('[data-plan-section]'));
+    planSectionButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const sectionNumber = button.dataset.planSection;
+        planSectionButtons.forEach((sectionButton) => {
+          sectionButton.setAttribute('aria-pressed', String(sectionButton === button));
+        });
+        planSectionTitle.textContent = window.aw3ryI18n.t(`plan.section.${sectionNumber}.title`);
+        planSectionDescription.textContent = window.aw3ryI18n.t(`plan.section.${sectionNumber}.description`);
+        animatePlanSectionChange();
+      });
+    });
+
+    if (
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      planSectionButtons.forEach((button) => {
+        button.addEventListener('pointermove', (event) => {
+          if (event.pointerType === 'touch') return;
+          const bounds = button.getBoundingClientRect();
+          const horizontalOffset = ((event.clientX - bounds.left) / bounds.width - 0.5) * 10;
+          const verticalOffset = ((event.clientY - bounds.top) / bounds.height - 0.5) * 6;
+          button.style.setProperty('--cursor-shift-x', `${horizontalOffset}px`);
+          button.style.setProperty('--cursor-shift-y', `${verticalOffset}px`);
+        });
+        button.addEventListener('pointerleave', () => {
+          button.style.setProperty('--cursor-shift-x', '0px');
+          button.style.setProperty('--cursor-shift-y', '0px');
+        });
+      });
+    }
+
+    document.addEventListener('aw3ry:language-changed', () => {
+      const selectedSection = planView.querySelector('[data-plan-section][aria-pressed="true"]');
+      if (!selectedSection) return;
+      const sectionNumber = selectedSection.dataset.planSection;
+      planSectionTitle.textContent = window.aw3ryI18n.t(`plan.section.${sectionNumber}.title`);
+      planSectionDescription.textContent = window.aw3ryI18n.t(`plan.section.${sectionNumber}.description`);
+      if (planView.classList.contains('is-visible')) {
+        planViewToggle.setAttribute('aria-label', window.aw3ryI18n.t('plan.button.close'));
+        animatePlanSectionChange();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && planView.classList.contains('is-visible')) {
+        setPlanViewOpen(false);
+      }
+    });
+
+    if (planHero && planPlayButton) {
+      const setPlanAnimationPaused = (isPaused) => {
+        planAnimationPausedByUser = isPaused;
+        planHero.classList.toggle('is-animation-paused', isPaused || planView.classList.contains('is-visible'));
+        planPlayButton.setAttribute('aria-pressed', String(isPaused));
+        planPlayButton.setAttribute(
+          'aria-label',
+          window.aw3ryI18n.t(isPaused ? 'common.media.play' : 'common.media.pause')
+        );
+      };
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const effectsDisabled = document.documentElement.classList.contains('vfx-disabled');
+      setPlanAnimationPaused(prefersReducedMotion || effectsDisabled);
+      planPlayButton.addEventListener('click', () => {
+        setPlanAnimationPaused(!planHero.classList.contains('is-animation-paused'));
+      });
+      document.addEventListener('aw3ry:language-changed', () => {
+        planPlayButton.setAttribute(
+          'aria-label',
+          window.aw3ryI18n.t(planAnimationPausedByUser ? 'common.media.play' : 'common.media.pause')
+        );
+      });
+    }
+  </script>
+  <script src="js/hero-flow.js"></script>
+</body>
+</html>

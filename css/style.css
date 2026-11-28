@@ -526,6 +526,54 @@ html.vfx-disabled .personal-home .hero-liquid-bg::after {
 .header-side--right {
   justify-self: end;
   justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.language-switch {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.12rem;
+ flex: 0 0 auto;
+ color: inherit;
+ font-family: Arial, Helvetica, sans-serif;
+ font-size: 8px;
+ letter-spacing: .12em;
+ text-transform: uppercase;
+}
+
+.language-switch button {
+ padding: .35rem .2rem;
+ border: 0;
+ background: transparent;
+ color: inherit;
+ font: inherit;
+ opacity: .58;
+ cursor: pointer;
+ transition: opacity 180ms ease;
+}
+
+.language-switch button:hover,
+.language-switch button:focus-visible,
+.language-switch button[aria-pressed='true'] {
+ opacity: 1;
+}
+
+.language-switch button:focus-visible {
+ outline: 1px solid currentColor;
+ outline-offset: 2px;
+}
+
+.language-switch button + button {
+ border-left: 1px solid currentColor;
+ padding-left: .45rem;
+}
+
+.site-header.is-scrolled .language-switch {
+ color: #111;
+}
+
+.personal-home .language-switch {
+ color: #f3f2ef;
 }
 
 .header-link--left {

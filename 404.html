@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>404 - AW3RY</title>
-<meta name="description" content="This AW3RY page could not be found.">
+<title data-i18n="meta.error.title">404 - AW3RY</title>
+<meta name="description" content="This AW3RY page could not be found." data-i18n-content="meta.error.description">
 <meta name="robots" content="noindex, follow">
 <link rel="icon" href="/assets/favicon/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="stylesheet" href="css/style.css">
@@ -173,40 +173,68 @@
     text-transform: uppercase;
     color: rgba(244, 241, 235, 0.62);
   }
+
+  @media (max-width: 760px) {
+    .error-page .site-header {
+      grid-template-columns: minmax(44px, 1fr) auto minmax(80px, 1fr);
+      column-gap: 0.5rem;
+    }
+
+    .error-page .site-header .header-link {
+      display: none;
+    }
+
+    .error-page .site-header .header-side--left {
+      grid-column: 1;
+    }
+
+    .error-page .site-header .logo {
+      grid-column: 2;
+    }
+
+    .error-page .site-header .header-side--right {
+      grid-column: 3;
+    }
+  }
 </style>
 </head>
 <body class="error-page">
-  <header class="site-header error-header" aria-label="Site header">
+  <header class="site-header error-header" aria-label="Site header" data-i18n-aria-label="error.header">
     <div class="header-side header-side--left">
-      <button class="menu-button" type="button" aria-label="Open menu">
+      <button class="menu-button" type="button" aria-label="Open menu" data-i18n-aria-label="common.menu.open">
         <span></span>
         <span></span>
       </button>
     </div>
 
-    <a class="header-link header-link--left" href="gallery.html" aria-label="Open gallery">Gallery</a>
+    <a class="header-link header-link--left" href="gallery.html" aria-label="Open gallery" data-i18n="common.header.gallery" data-i18n-aria-label="error.gallery">Gallery</a>
 
-    <a class="logo" href="index.html" aria-label="AW3RY home">AW3RY</a>
+    <a class="logo" href="index.html" aria-label="AW3RY home" data-i18n-aria-label="error.home">AW3RY</a>
 
-    <a class="header-link header-link--right" href="index.html" aria-label="AW3RY home">About me</a>
+    <a class="header-link header-link--right" href="index.html" aria-label="AW3RY home" data-i18n="home.nav.about" data-i18n-aria-label="error.home">About me</a>
 
     <div class="header-side header-side--right">
-      <a class="envelope-button" href="index.html#contact" aria-label="Open contact section">
+      <a class="envelope-button" href="index.html#contact" aria-label="Open contact section" data-i18n-aria-label="error.contact">
         <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1">
           <rect x="2" y="5" width="16" height="11" />
           <path d="M2.5 6 10 12 17.5 6" />
         </svg>
       </a>
+      <nav class="language-switch" aria-label="Wybór języka">
+        <button type="button" data-language="en" aria-pressed="false">ENG</button>
+        <button type="button" data-language="pl" aria-pressed="true">PL</button>
+      </nav>
     </div>
   </header>
 
   <main class="error-content">
-    <p class="eyebrow">404 - Page not found</p>
-    <h1>Nothing<br>here.</h1>
-    <p>The page you are looking for has moved, disappeared, or never existed.</p>
-    <a href="index.html" class="btn-solid"><span>Back to AW3RY</span><span aria-hidden="true">↗</span></a>
+    <p class="eyebrow" data-i18n="error.eyebrow">404 - Page not found</p>
+    <h1 data-i18n-html="error.title">Nothing<br>here.</h1>
+    <p data-i18n="error.description">The page you are looking for has moved, disappeared, or never existed.</p>
+    <a href="index.html" class="btn-solid"><span data-i18n="error.back">Back to AW3RY</span><span aria-hidden="true">↗</span></a>
   </main>
 
-  <footer class="error-footer">AW3RY / Dawid, Lodz.</footer>
+  <footer class="error-footer" data-i18n="error.footer">AW3RY / Dawid, Lodz.</footer>
+  <script src="js/language.js"></script>
 </body>
 </html>

@@ -1,3 +1,7 @@
+function aw3ryText(key, values) {
+  return window.aw3ryI18n?.t(key, values) ?? key;
+}
+
 const resetPageScroll = () => {
   if ('scrollRestoration' in history) {
     history.scrollRestoration = 'manual';
@@ -231,17 +235,17 @@ function initMusicPlayer() {
   const updatePlaybackControls = () => {
     const isPlaying = !audio.paused;
     playButton.setAttribute('aria-pressed', String(isPlaying));
-    playButton.setAttribute('aria-label', isPlaying ? 'Pause music' : 'Play music');
+    playButton.setAttribute('aria-label', aw3ryText(isPlaying ? 'common.music.pause' : 'common.music.play'));
     player.classList.toggle('is-playing', isPlaying);
   };
 
   const updateVolumeControls = () => {
     const isMuted = audio.muted || audio.volume === 0;
     muteButton.setAttribute('aria-pressed', String(isMuted));
-    muteButton.setAttribute('aria-label', isMuted ? 'Unmute music' : 'Mute music');
+    muteButton.setAttribute('aria-label', aw3ryText(isMuted ? 'common.music.unmute' : 'common.music.mute'));
     if (heroMuteButton) {
       heroMuteButton.setAttribute('aria-pressed', String(isMuted));
-      heroMuteButton.setAttribute('aria-label', isMuted ? 'Włącz muzykę' : 'Wycisz muzykę');
+      heroMuteButton.setAttribute('aria-label', aw3ryText(isMuted ? 'common.sound.unmute' : 'common.sound.mute'));
       heroMuteButton.classList.toggle('is-muted', isMuted);
     }
     volumeSlider.value = String(audio.volume);
@@ -258,13 +262,18 @@ function initMusicPlayer() {
 
   const setExpanded = (isExpanded) => {
     expandButton.setAttribute('aria-expanded', String(isExpanded));
-    expandButton.setAttribute('aria-label', isExpanded ? 'Close music player' : 'Open music player');
+    expandButton.setAttribute('aria-label', aw3ryText(isExpanded ? 'common.music.close' : 'common.music.open'));
     details.setAttribute('aria-hidden', String(!isExpanded));
     details.inert = !isExpanded;
     player.classList.toggle('is-expanded', isExpanded);
   };
   expandButton.addEventListener('click', () => {
     setExpanded(expandButton.getAttribute('aria-expanded') !== 'true');
+  });
+  document.addEventListener('aw3ry:language-changed', () => {
+    updatePlaybackControls();
+    updateVolumeControls();
+    setExpanded(expandButton.getAttribute('aria-expanded') === 'true');
   });
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const revealDistance = 44;
@@ -403,12 +412,12 @@ function initMusicPlayer() {
       }
     } catch (error) {
       if (error instanceof DOMException && error.name === 'NotAllowedError') {
-        status.textContent = 'Press play to start music.';
+        status.textContent = aw3ryText('common.music.start');
         updatePlaybackControls();
         return;
       }
       console.error('Music playback could not start.', error);
-      status.textContent = 'Music could not be played.';
+      status.textContent = aw3ryText('common.music.failed');
       updatePlaybackControls();
     }
   };
@@ -483,7 +492,7 @@ function initMusicPlayer() {
   audio.addEventListener('ended', () => selectTrack(currentTrack + 1, true));
   audio.addEventListener('error', () => {
     console.error(`Music track could not be loaded: ${tracks[currentTrack].src}`);
-    status.textContent = 'Music track could not be loaded.';
+    status.textContent = aw3ryText('common.music.loadFailed');
     updatePlaybackControls();
   });
   window.addEventListener('resize', resizeVisualizer);
@@ -661,31 +670,38 @@ function initAboutTitleScrollReveal() {
 
     about.classList.add('has-about-title-scroll-reveal');
     const words = [];
-    titleLines.forEach((line) => {
-      const lineWords = line.textContent.trim().split(/\s+/);
-      line.replaceChildren();
-      lineWords.forEach((word, index) => {
-        const mask = document.createElement('span');
-        const inner = document.createElement('span');
-        mask.className = 'about-title-word';
-        inner.className = 'about-title-word-inner';
-        if (about.id === 'instagram' && word.toLowerCase() === 'gallery') {
-          mask.classList.add('about-title-word--gallery');
-          inner.classList.add('about-title-word-inner--gallery');
-        }
-        if (about.id === 'instagram' && word.toLowerCase() === 'aw3ry') {
-          inner.classList.add('about-title-word-inner--aw3ry');
-        }
-        if (about.id === 'services' && word.toLowerCase() === 'here') {
-          inner.classList.add('about-title-word-inner--accent');
-        }
-        inner.textContent = word;
-        mask.append(inner);
-        line.append(mask);
-        if (index < lineWords.length - 1) line.append(document.createTextNode(' '));
-        words.push(inner);
+    const buildTitleLines = () => {
+      words.length = 0;
+      titleLines.forEach((line) => {
+        const sourceText = line.dataset.i18n
+          ? aw3ryText(line.dataset.i18n)
+          : line.dataset.staticText || (line.dataset.staticText = line.textContent.trim());
+        const lineWords = sourceText.trim().split(/\s+/);
+        line.replaceChildren();
+        lineWords.forEach((word, index) => {
+          const mask = document.createElement('span');
+          const inner = document.createElement('span');
+          mask.className = 'about-title-word';
+          inner.className = 'about-title-word-inner';
+          if (about.id === 'instagram' && word.toLowerCase() === 'gallery') {
+            mask.classList.add('about-title-word--gallery');
+            inner.classList.add('about-title-word-inner--gallery');
+          }
+          if (about.id === 'instagram' && word.toLowerCase() === 'aw3ry') {
+            inner.classList.add('about-title-word-inner--aw3ry');
+          }
+          if (about.id === 'services' && word.toLowerCase() === 'here') {
+            inner.classList.add('about-title-word-inner--accent');
+          }
+          inner.textContent = word;
+          mask.append(inner);
+          line.append(mask);
+          if (index < lineWords.length - 1) line.append(document.createTextNode(' '));
+          words.push(inner);
+        });
       });
-    });
+    };
+    buildTitleLines();
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       words.forEach((word) => {
@@ -727,6 +743,10 @@ function initAboutTitleScrollReveal() {
 
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate);
+    document.addEventListener('aw3ry:language-changed', () => {
+      buildTitleLines();
+      scheduleUpdate();
+    });
     scheduleUpdate();
   });
 }
@@ -993,12 +1013,14 @@ function initFutureGoalStats() {
   const values = document.querySelectorAll('[data-social-stat] [data-social-value]');
   if (!values.length) return;
 
-  const formatViews = (value) => new Intl.NumberFormat('pl-PL', {
-    maximumFractionDigits: 0
-  }).format(value);
+  const formatViews = (value) => new Intl.NumberFormat(
+    window.aw3ryI18n?.getLanguage() === 'en' ? 'en-GB' : 'pl-PL',
+    { maximumFractionDigits: 0 }
+  ).format(value);
 
   const animateValue = (element, target) => {
     if (!Number.isFinite(target) || target < 0) return;
+    element.dataset.socialRawValue = String(target);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       element.textContent = formatViews(target);
       return;
@@ -1014,6 +1036,13 @@ function initFutureGoalStats() {
       element.textContent = formatViews(current);
       if (progress < 1) window.requestAnimationFrame(tick);
     };
+
+    document.addEventListener('aw3ry:language-changed', () => {
+      values.forEach((element) => {
+        const rawValue = Number(element.dataset.socialRawValue);
+        if (Number.isFinite(rawValue)) element.textContent = formatViews(rawValue);
+      });
+    });
 
     window.requestAnimationFrame(tick);
   };
@@ -1123,7 +1152,7 @@ function initServicesComingSoon() {
 
       window.clearTimeout(dismissTimer);
       window.clearTimeout(hideTimer);
-      notification.textContent = 'Coming soon';
+      notification.textContent = aw3ryText('home.photo.comingSoon');
       notification.hidden = false;
       requestAnimationFrame(() => notification.classList.add('is-visible'));
       dismissTimer = window.setTimeout(() => {
@@ -1254,7 +1283,7 @@ function initAboutStoryExpansion() {
 
     card.classList.toggle('is-expanded', isExpanded);
     toggle.setAttribute('aria-expanded', String(isExpanded));
-    storyLabel.textContent = isExpanded ? 'Zwiń' : 'Czytaj dalej';
+    storyLabel.textContent = aw3ryText(isExpanded ? 'common.collapse' : 'common.readMore');
     storyIcon.textContent = isExpanded ? '↙' : '↗';
     detail.setAttribute('aria-hidden', String(!isExpanded));
     detail.inert = !isExpanded;
@@ -1263,6 +1292,14 @@ function initAboutStoryExpansion() {
   storyToggles.forEach((toggle) => {
     toggle.addEventListener('click', () => {
       setStoryExpanded(toggle, toggle.getAttribute('aria-expanded') !== 'true');
+    });
+  });
+  document.addEventListener('aw3ry:language-changed', () => {
+    storyToggles.forEach((toggle) => {
+      const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.querySelector('[data-about-story-toggle-label]').textContent = aw3ryText(
+        isExpanded ? 'common.collapse' : 'common.readMore'
+      );
     });
   });
   document.addEventListener('keydown', (event) => {
@@ -1279,19 +1316,24 @@ function initNav() {
   const toggle = document.getElementById('menuToggle');
   const nav = document.getElementById('siteNav');
   if (!toggle || !nav) return;
-  const isPolishHome = document.querySelector('.personal-home') !== null;
-
   const closeNav = () => {
     nav.classList.remove('is-open');
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', isPolishHome ? 'Otwórz menu' : 'Open menu');
+    toggle.setAttribute('aria-label', aw3ryText('common.menu.open'));
   };
 
   const openNav = () => {
     nav.classList.add('is-open');
     toggle.setAttribute('aria-expanded', 'true');
-    toggle.setAttribute('aria-label', isPolishHome ? 'Zamknij menu' : 'Close menu');
+    toggle.setAttribute('aria-label', aw3ryText('common.menu.close'));
   };
+
+  document.addEventListener('aw3ry:language-changed', () => {
+    toggle.setAttribute(
+      'aria-label',
+      aw3ryText(nav.classList.contains('is-open') ? 'common.menu.close' : 'common.menu.open')
+    );
+  });
 
   toggle.addEventListener('click', (event) => {
     event.stopPropagation();
@@ -1350,12 +1392,12 @@ function showMelancholiaPopup(returnFocusTarget) {
   dialog.innerHTML = `
     <div class="melancholia-popup-content">
       <h2 id="melancholia-popup-title">melancholia</h2>
-      <button class="melancholia-popup-close" type="button" aria-label="Close popup">×</button>
+      <button class="melancholia-popup-close" type="button" aria-label="${aw3ryText('common.language.melancholiaClose')}">×</button>
       <iframe
         width="110"
         height="200"
         src="https://www.myinstants.com/instant/oj-wymasuj-mnie-romanie-13971/embed/"
-        title="Oj wymasuj mnie Romanie sound button"
+        title="${aw3ryText('common.language.melancholiaTitle')}"
         frameborder="0"
         scrolling="no"
         allow="autoplay"

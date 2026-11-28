@@ -1,30 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="pl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f7f7">
   <meta name="robots" content="index, follow">
-  <title>Gallery | AW3RY — Automotive Photography by Dawid Jagóra</title>
-  <meta name="description" content="AW3RY gallery — selected automotive photography and visual studies by Dawid Jagóra, based in Łódź, Poland.">
+  <title data-i18n="meta.gallery.title">Gallery | AW3RY — Automotive Photography by Dawid Jagóra</title>
+  <meta name="description" content="AW3RY gallery — selected automotive photography and visual studies by Dawid Jagóra, based in Łódź, Poland." data-i18n-content="meta.gallery.description">
   <meta name="author" content="Dawid Jagóra">
   <meta name="publisher" content="AW3RY">
   <link rel="canonical" href="https://aw3ry.art/gallery.html">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AW3RY.ART">
-  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale" content="en_GB" data-i18n-content="meta.locale">
   <meta property="og:url" content="https://aw3ry.art/gallery.html">
-  <meta property="og:title" content="Gallery | AW3RY — Automotive Photography by Dawid Jagóra">
-  <meta property="og:description" content="Selected automotive photography and visual studies by Dawid Jagóra / AW3RY, Łódź.">
+  <meta property="og:title" content="Gallery | AW3RY — Automotive Photography by Dawid Jagóra" data-i18n-content="meta.gallery.title">
+  <meta property="og:description" content="Selected automotive photography and visual studies by Dawid Jagóra / AW3RY, Łódź." data-i18n-content="meta.gallery.description">
   <meta property="og:image" content="https://aw3ry.art/gallery/substance/_XM50033.webp">
   <meta property="og:image:alt" content="AW3RY automotive photography gallery preview">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Gallery | AW3RY — Automotive Photography by Dawid Jagóra">
-  <meta name="twitter:description" content="Selected automotive photography and visual studies by Dawid Jagóra / AW3RY, Łódź.">
+  <meta name="twitter:title" content="Gallery | AW3RY — Automotive Photography by Dawid Jagóra" data-i18n-content="meta.gallery.title">
+  <meta name="twitter:description" content="Selected automotive photography and visual studies by Dawid Jagóra / AW3RY, Łódź." data-i18n-content="meta.gallery.description">
   <meta name="twitter:image" content="https://aw3ry.art/gallery/substance/_XM50033.webp">
-  <meta name="twitter:image:alt" content="AW3RY automotive photography gallery preview">
+  <meta name="twitter:image:alt" content="AW3RY automotive photography gallery preview" data-i18n-content="gallery.images">
 
   <link rel="icon" href="/assets/favicon/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -1026,48 +1026,54 @@
 </head>
 <body>
   <div class="page-loader" aria-hidden="true">
-    <div class="page-loader-brand">Gallery</div>
+    <div class="page-loader-brand" data-i18n="gallery.title">Gallery</div>
   </div>
 
-  <header class="site-header" aria-label="Site header">
+  <header class="site-header" aria-label="Site header" data-i18n-aria-label="error.header">
     <div class="header-side header-side--left">
-      <button class="menu-button" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+      <button class="menu-button" id="menuToggle" type="button" aria-label="Open menu" data-i18n-aria-label="common.menu.open" aria-expanded="false" aria-controls="siteNav">
         <span></span>
         <span></span>
       </button>
     </div>
 
-    <a class="header-link header-link--left is-active" href="gallery.html" aria-current="page" aria-label="Open gallery" data-scroll-top="true">Gallery</a>
+    <a class="header-link header-link--left" href="moj-plan.html" aria-label="Future" data-i18n="common.header.future" data-i18n-aria-label="common.header.future">Future</a>
 
-    <a class="logo" href="index.html" aria-label="AW3RY home">AW3RY</a>
+    <a class="logo" href="index.html" aria-label="AW3RY home" data-i18n-aria-label="common.header.home">AW3RY</a>
 
-    <a class="header-link header-link--right" href="index.html" aria-label="AW3RY home">About me</a>
+    <a class="header-link header-link--right is-active" href="gallery.html" aria-current="page" aria-label="Open gallery" data-i18n="common.header.gallery" data-i18n-aria-label="common.header.galleryLabel">Gallery</a>
 
-    <div class="header-side header-side--right"></div>
+    <div class="header-side header-side--right">
+      <nav class="language-switch" aria-label="Wybór języka">
+        <button type="button" data-language="en" aria-pressed="false">ENG</button>
+        <button type="button" data-language="pl" aria-pressed="true">PL</button>
+      </nav>
+    </div>
   </header>
 
-  <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+  <nav class="site-nav" id="siteNav" aria-label="Main navigation" data-i18n-aria-label="common.nav.main">
     <div class="site-nav-panel">
-      <a href="#top" style="--i:0">Home</a>
-      <a href="#cars" style="--i:1">Start</a>
-      <a href="#melancholia" data-melancholia-trigger style="--i:2">melancholia</a>
+      <a href="#top" style="--i:0" data-i18n="common.nav.home">Home</a>
+      <a href="#cars" style="--i:1" data-i18n="gallery.start.label">Start</a>
+      <a href="moj-plan.html" style="--i:2" data-i18n="common.nav.plan">Mój plan</a>
+      <a href="#melancholia" data-melancholia-trigger style="--i:3">melancholia</a>
 
       <section class="site-nav-settings" aria-labelledby="site-settings-title">
-        <h2 id="site-settings-title">Settings</h2>
+        <h2 id="site-settings-title" data-i18n="common.nav.settings">Settings</h2>
         <label class="site-setting-toggle" for="settingVisualizer">
-          <span>Visualizer</span>
+          <span data-i18n="common.settings.visualizer">Visualizer</span>
           <input id="settingVisualizer" type="checkbox" data-preference="visualizerEnabled">
         </label>
         <label class="site-setting-toggle" for="settingMusic">
-          <span>Music</span>
+          <span data-i18n="common.settings.music">Music</span>
           <input id="settingMusic" type="checkbox" data-preference="musicEnabled">
         </label>
         <label class="site-setting-toggle" for="settingVfx">
-          <span>VFX</span>
+          <span data-i18n="common.settings.vfx">VFX</span>
           <input id="settingVfx" type="checkbox" data-preference="vfxEnabled">
         </label>
         <label class="site-setting-volume" for="settingMusicVolume">
-          <span>Music volume</span>
+          <span data-i18n="common.settings.volume">Music volume</span>
           <input id="settingMusicVolume" type="range" min="0" max="1" step="0.01" data-preference="volume">
         </label>
       </section>
@@ -1090,14 +1096,14 @@
         <aside class="gallery-focus-meta" id="galleryFocusMeta" aria-hidden="true" aria-live="polite">
           <div class="gallery-focus-brand">AW3RY</div>
           <div class="gallery-focus-caption">
-            <p class="gallery-focus-eyebrow">Selected event</p>
+            <p class="gallery-focus-eyebrow" data-i18n="gallery.focus.event">Selected event</p>
             <h2 class="gallery-focus-event" data-gallery-focus-event></h2>
             <p class="gallery-focus-image" data-gallery-focus-image></p>
             <p class="gallery-focus-filename" data-gallery-focus-filename></p>
           </div>
         </aside>
-        <div class="media-controls" aria-label="Media controls">
-          <button class="media-button play-button" type="button" aria-label="Pause animation" aria-pressed="false">
+        <div class="media-controls" aria-label="Media controls" data-i18n-aria-label="common.media.controls">
+          <button class="media-button play-button" type="button" aria-label="Pause animation" data-i18n-aria-label="common.media.pause" aria-pressed="false">
             <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
               <path class="pause-icon" d="M6.5 4v12M13.5 4v12" />
               <path class="play-icon" d="m7 4.5 8 5.5-8 5.5z" />
@@ -1105,7 +1111,7 @@
           </button>
         </div>
 
-        <button class="media-button sound-button" type="button" aria-label="Unmute sound" aria-pressed="true">
+        <button class="media-button sound-button" type="button" aria-label="Unmute sound" data-i18n-aria-label="common.sound.unmute" aria-pressed="true">
           <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 8v4h3l4 3V5L6 8H3z" />
             <path class="sound-wave" d="M13 8.5c1 1 1 2 0 3M15 6.5c2 2 2 5 0 7" />
@@ -1114,8 +1120,8 @@
         </button>
 
         <div class="gallery-hero-copy">
-          <p class="gallery-kicker eyebrow">Selected frames</p>
-          <h1 id="gallery-title" class="gallery-title">Gallery</h1>
+          <p class="gallery-kicker eyebrow" data-i18n="gallery.focus.frames">Selected frames</p>
+          <h1 id="gallery-title" class="gallery-title" data-i18n="gallery.title">Gallery</h1>
         </div>
 
       </section>
@@ -1123,34 +1129,35 @@
     </main>
   </div>
 
-  <nav class="gallery-bottom-nav" aria-label="Gallery sections">
-    <a href="#cars" aria-label="Start gallery">
-      <span class="gallery-start-label">Start</span>
+  <nav class="gallery-bottom-nav" aria-label="Gallery sections" data-i18n-aria-label="gallery.sections">
+    <a href="#cars" aria-label="Start gallery" data-i18n-aria-label="gallery.start.aria">
+      <span class="gallery-start-label" data-i18n="gallery.start.label">Start</span>
       <span class="gallery-return-label" aria-hidden="true">Powrót</span>
     </a>
   </nav>
 
   <dialog class="gallery-panel gallery-panel--showcase" id="cars" aria-labelledby="cars-title">
     <div class="gallery-infinite-grid" aria-hidden="true"></div>
-    <button class="gallery-panel-close" type="button" data-close-gallery-panel>Close</button>
+    <button class="gallery-panel-close" type="button" data-close-gallery-panel data-i18n="gallery.close">Close</button>
     <section class="cars-section" aria-labelledby="cars-title">
-      <h2 class="visually-hidden" id="cars-title">Cars</h2>
+      <h2 class="visually-hidden" id="cars-title" data-i18n="gallery.cars">Cars</h2>
       <div class="gallery-filter-section">
-        <p class="gallery-mode-label">Cars</p>
-        <h2 class="gallery-current-mode" id="galleryCurrentMode"><span class="about-title-line">All</span></h2>
+        <p class="gallery-mode-label" data-i18n="gallery.cars">Cars</p>
+        <h2 class="gallery-current-mode" id="galleryCurrentMode"><span class="about-title-line" data-i18n="gallery.all">All</span></h2>
 
-        <div class="gallery-filter-bar" id="galleryFilterBar" aria-label="Gallery filters">
-          <button class="gallery-filter is-active" type="button" data-filter="all">All</button>
+        <div class="gallery-filter-bar" id="galleryFilterBar" aria-label="Gallery filters" data-i18n-aria-label="gallery.filters">
+          <button class="gallery-filter is-active" type="button" data-filter="all" data-i18n="gallery.all">All</button>
         </div>
       </div>
 
-      <section class="gallery-grid" id="gallery" aria-label="AW3RY car photography"></section>
+      <section class="gallery-grid" id="gallery" aria-label="AW3RY car photography" data-i18n-aria-label="gallery.images"></section>
       <div class="gallery-load-more-wrap">
-        <button class="gallery-show-more" id="galleryShowMore" type="button" aria-controls="gallery" hidden>Show more</button>
+        <button class="gallery-show-more" id="galleryShowMore" type="button" aria-controls="gallery" hidden data-i18n="gallery.showMore">Show more</button>
       </div>
     </section>
   </dialog>
 
+  <script src="js/language.js"></script>
   <script src="js/main.js"></script>
   <script>
     const galleryHeader = document.querySelector('.site-header');
@@ -1178,7 +1185,10 @@
     const setGalleryStartButtonState = (isGalleryOpen) => {
       if (!galleryStartButton) return;
       galleryStartButton.classList.toggle('is-selected', isGalleryOpen);
-      galleryStartButton.setAttribute('aria-label', isGalleryOpen ? 'Return to gallery cover' : 'Start gallery');
+      galleryStartButton.setAttribute(
+        'aria-label',
+        galleryText(isGalleryOpen ? 'gallery.return.cover' : 'gallery.start.aria')
+      );
     };
     let galleryImageRecords = [];
     let galleryActiveFilter = 'all';
@@ -1220,6 +1230,7 @@
         scheduleGalleryParallax();
       }, { rootMargin: '100px 0px' })
       : null;
+    const galleryText = (key, values) => window.aw3ryI18n?.t(key, values) ?? key;
 
     function updateGalleryHeader() {
       if (!galleryHeader || !galleryShell) return;
@@ -1364,14 +1375,19 @@
       galleryStartButton?.classList.toggle('is-photo-locked', Boolean(tile) && galleryPhotoLocked);
       galleryStartButton?.setAttribute(
         'aria-label',
-        tile ? 'Return to photo grid' : galleryHero?.classList.contains('is-grid-background') ? 'Return to gallery cover' : 'Start gallery'
+        tile
+          ? galleryText('gallery.return.grid')
+          : galleryText(galleryHero?.classList.contains('is-grid-background') ? 'gallery.return.cover' : 'gallery.start.aria')
       );
       galleryFocusMeta?.classList.toggle('is-visible', Boolean(tile));
       galleryFocusMeta?.setAttribute('aria-hidden', String(!tile));
       if (tile) {
-        if (galleryFocusEvent) galleryFocusEvent.textContent = tile.dataset.albumTitle || 'Gallery';
+        if (galleryFocusEvent) galleryFocusEvent.textContent = tile.dataset.albumTitle || galleryText('gallery.title');
         if (galleryFocusImage) {
-          galleryFocusImage.textContent = `Frame ${tile.dataset.imageNumber || ''} / ${tile.dataset.imageCount || ''}`;
+          galleryFocusImage.textContent = galleryText('gallery.imageNumber', {
+            number: tile.dataset.imageNumber || '',
+            count: tile.dataset.imageCount || ''
+          });
         }
         if (galleryFocusFilename) galleryFocusFilename.textContent = tile.dataset.imageName || '';
       }
@@ -1712,7 +1728,12 @@
       item.href = '#';
       item.dataset.event = record.filter;
       item.style.setProperty('--gallery-item-index', String(index % (galleryColumnCount * 4)));
-      item.setAttribute('aria-label', `${record.albumTitle} image ${record.index + 1}`);
+      item.dataset.albumTitle = record.albumTitle;
+      item.dataset.imageNumber = String(record.index + 1);
+      item.setAttribute('aria-label', galleryText('gallery.imageLabel', {
+        album: record.albumTitle,
+        number: record.index + 1
+      }));
       item.addEventListener('click', (event) => {
         event.preventDefault();
         event.stopPropagation();
@@ -1720,7 +1741,10 @@
 
       const image = document.createElement('img');
       image.src = encodeURI(record.imagePath);
-      image.alt = `AW3RY ${record.albumTitle} automotive photography by Dawid Jagóra, image ${record.index + 1}`;
+      image.alt = galleryText('gallery.imageAlt', {
+        album: record.albumTitle,
+        number: record.index + 1
+      });
       image.loading = 'lazy';
       image.decoding = 'async';
       item.appendChild(image);
@@ -1790,7 +1814,9 @@
         if (!button || !galleryFilterBar.contains(button)) return;
 
         const selectedFilter = button.dataset.filter;
-        const selectedLabel = button.textContent.trim();
+        const selectedLabel = button.dataset.filter === 'all'
+          ? galleryText('gallery.all')
+          : button.textContent.trim();
 
         if (galleryCurrentMode) {
           galleryCurrentMode.classList.add('is-changing');
@@ -1857,7 +1883,7 @@
 
       if (!galleryFilterBar || !galleryGrid) return;
 
-      galleryFilterBar.innerHTML = '<button class="gallery-filter is-active" type="button" data-filter="all">All</button>';
+      galleryFilterBar.innerHTML = `<button class="gallery-filter is-active" type="button" data-filter="all">${galleryText('gallery.all')}</button>`;
       galleryGrid.innerHTML = '';
 
       const albums = Array.isArray(data.albums) ? data.albums : [];
@@ -1868,7 +1894,7 @@
         button.type = 'button';
         button.className = 'gallery-filter';
         button.dataset.filter = slugify(album.name || album.title || 'album');
-        button.textContent = album.title || album.name || 'Gallery';
+        button.textContent = album.title || album.name || galleryText('gallery.title');
         galleryFilterBar.appendChild(button);
 
         const albumImages = Array.isArray(album.images) ? album.images : [];
@@ -1878,7 +1904,7 @@
             index,
             imageCount: albumImages.length,
             filter: button.dataset.filter,
-            albumTitle: album.title || album.name || 'Gallery'
+            albumTitle: album.title || album.name || galleryText('gallery.title')
           });
         });
       });
@@ -1984,7 +2010,10 @@
           galleryAnimationPausedByUser || galleryHero.classList.contains('is-grid-background')
         );
         galleryHeroPlayButton.setAttribute('aria-pressed', String(isPaused));
-        galleryHeroPlayButton.setAttribute('aria-label', isPaused ? 'Play animation' : 'Pause animation');
+        galleryHeroPlayButton.setAttribute(
+          'aria-label',
+          galleryText(isPaused ? 'common.media.play' : 'common.media.pause')
+        );
       };
 
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2009,6 +2038,45 @@
       scheduleGalleryParallax();
     }, { passive: true });
     updateGalleryHeader();
+    document.addEventListener('aw3ry:language-changed', () => {
+      const allFilter = galleryFilterBar?.querySelector('[data-filter="all"]');
+      if (allFilter) allFilter.textContent = galleryText('gallery.all');
+      if (galleryActiveFilter === 'all' && galleryCurrentMode) {
+        galleryCurrentMode.textContent = galleryText('gallery.all');
+      }
+      if (galleryGrid) {
+        galleryGrid.querySelectorAll('.gallery-item').forEach((item) => {
+          const labelValues = { album: item.dataset.albumTitle, number: item.dataset.imageNumber };
+          item.setAttribute('aria-label', galleryText('gallery.imageLabel', labelValues));
+          const image = item.querySelector('img');
+          if (image) image.alt = galleryText('gallery.imageAlt', labelValues);
+        });
+      }
+      if (galleryFocusedTile) {
+        const focusedTitle = galleryFocusedTile.dataset.albumTitle || galleryText('gallery.title');
+        if (galleryFocusEvent) galleryFocusEvent.textContent = focusedTitle;
+        if (galleryFocusImage) {
+          galleryFocusImage.textContent = galleryText('gallery.imageNumber', {
+            number: galleryFocusedTile.dataset.imageNumber || '',
+            count: galleryFocusedTile.dataset.imageCount || ''
+          });
+        }
+      }
+      galleryStartButton?.setAttribute(
+        'aria-label',
+        galleryPhotoLocked
+          ? galleryText('gallery.return.grid')
+          : galleryHero?.classList.contains('is-grid-background')
+            ? galleryText('gallery.return.cover')
+            : galleryText('gallery.start.aria')
+      );
+      if (galleryHeroPlayButton) {
+        galleryHeroPlayButton.setAttribute(
+          'aria-label',
+          galleryText(galleryAnimationPausedByUser ? 'common.media.play' : 'common.media.pause')
+        );
+      }
+    });
     loadGalleryData();
   </script>
   <script src="js/hero-flow.js"></script>

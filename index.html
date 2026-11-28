@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="pl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f7f7">
   <meta name="robots" content="index, follow">
-  <title>Dawid Jagóra | AW3RY — Video, Graphics & Car Photography</title>
-  <meta name="description" content="AW3RY is Dawid Jagóra's portfolio from Łódź, Poland: streamer video clips and graphics, automotive photography, and creative projects.">
+  <title data-i18n="meta.home.title">Dawid Jagóra | AW3RY — Video, Graphics & Car Photography</title>
+  <meta name="description" content="AW3RY is Dawid Jagóra's portfolio from Łódź, Poland: streamer video clips and graphics, automotive photography, and creative projects." data-i18n-content="meta.home.description">
   <meta name="author" content="Dawid Jagóra">
   <meta name="publisher" content="AW3RY">
   <link rel="canonical" href="https://aw3ry.art/">
@@ -18,19 +18,19 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AW3RY.ART">
-  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale" content="pl_PL" data-i18n-content="meta.locale">
   <meta property="og:url" content="https://aw3ry.art/">
-  <meta property="og:title" content="Dawid Jagóra | AW3RY — Video, Graphics & Car Photography">
-  <meta property="og:description" content="AW3RY is Dawid Jagóra's portfolio from Łódź, Poland: streamer video clips and graphics, automotive photography, and creative projects.">
+  <meta property="og:title" content="Dawid Jagóra | AW3RY — Video, Graphics & Car Photography" data-i18n-content="meta.home.title">
+  <meta property="og:description" content="AW3RY is Dawid Jagóra's portfolio from Łódź, Poland: streamer video clips and graphics, automotive photography, and creative projects." data-i18n-content="meta.home.description">
   <meta property="og:image" content="https://aw3ry.art/gallery/substance/zdjecie_5.webp">
-  <meta property="og:image:alt" content="Automotive photography by Dawid Jagóra for AW3RY">
+  <meta property="og:image:alt" content="Automotive photography by Dawid Jagóra for AW3RY" data-i18n-content="home.photo.photographyAlt">
 
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Dawid Jagóra | AW3RY — Video, Graphics & Car Photography">
-  <meta name="twitter:description" content="AW3RY is Dawid Jagóra's portfolio from Łódź, Poland: streamer video clips and graphics, automotive photography, and creative projects.">
+  <meta name="twitter:title" content="Dawid Jagóra | AW3RY — Video, Graphics & Car Photography" data-i18n-content="meta.home.title">
+  <meta name="twitter:description" content="AW3RY is Dawid Jagóra's portfolio from Łódź, Poland: streamer video clips and graphics, automotive photography, and creative projects." data-i18n-content="meta.home.description">
   <meta name="twitter:image" content="https://aw3ry.art/gallery/substance/zdjecie_5.webp">
-  <meta name="twitter:image:alt" content="Automotive photography by Dawid Jagóra for AW3RY">
+  <meta name="twitter:image:alt" content="Automotive photography by Dawid Jagóra for AW3RY" data-i18n-content="home.photo.photographyAlt">
 
   <link rel="icon" href="/assets/favicon/favicon-96.png" type="image/png" sizes="96x96">
 
@@ -96,64 +96,69 @@
     <div class="page-loader-brand">AW3RY</div>
   </div>
 
-  <main lang="pl" class="page personal-home hero" id="top">
+  <main class="page personal-home hero" id="top">
     <div class="hero-liquid-bg" aria-hidden="true">
       <canvas class="hero-flow-canvas"></canvas>
     </div>
 
     <header class="site-header" aria-label="Nagłówek strony">
       <div class="header-side header-side--left">
-        <button class="menu-button" id="menuToggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="siteNav">
+        <button class="menu-button" id="menuToggle" type="button" aria-label="Otwórz menu" data-i18n-aria-label="common.menu.open" aria-expanded="false" aria-controls="siteNav">
           <span></span>
           <span></span>
         </button>
       </div>
 
-      <a class="header-link header-link--left" href="gallery.html" aria-label="Otwórz galerię">Galeria</a>
+      <a class="header-link header-link--left" href="moj-plan.html" aria-label="Future" data-i18n="common.header.future" data-i18n-aria-label="common.header.future">Future</a>
 
-      <a class="logo" href="#top" aria-label="Strona główna AW3RY">AW3RY</a>
+      <a class="logo" href="#top" aria-label="Strona główna AW3RY" data-i18n-aria-label="common.header.home">AW3RY</a>
 
-      <a class="header-link header-link--right" href="#top" aria-label="Strona główna AW3RY">O mnie</a>
+      <a class="header-link header-link--right" href="gallery.html" aria-label="Open gallery" data-i18n="common.header.gallery" data-i18n-aria-label="common.header.galleryLabel">Gallery</a>
 
       <div class="header-side header-side--right">
-        <a class="envelope-button" href="#contact" aria-label="Przejdź do kontaktu">
+        <a class="envelope-button" href="#contact" aria-label="Przejdź do kontaktu" data-i18n-aria-label="common.header.contact">
           <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1">
             <rect x="2" y="5" width="16" height="11" />
             <path d="M2.5 6 10 12 17.5 6" />
           </svg>
         </a>
+        <nav class="language-switch" aria-label="Wybór języka">
+          <button type="button" data-language="en" aria-pressed="false">ENG</button>
+          <button type="button" data-language="pl" aria-pressed="true">PL</button>
+        </nav>
       </div>
 
     </header>
 
-    <nav class="site-nav" id="siteNav" aria-label="Nawigacja główna">
+    <nav class="site-nav" id="siteNav" aria-label="Nawigacja główna" data-i18n-aria-label="common.nav.main">
       <div class="site-nav-panel">
-        <a href="#top" style="--i:0">O mnie</a>
-        <a href="#path" style="--i:1">Kilka ważnych momentów</a>
-        <a href="#instagram" style="--i:2">Wybrane prace</a>
-        <a href="#contact" style="--i:3">Napisz do mnie</a>
+        <a href="#top" style="--i:0" data-i18n="home.nav.about">O mnie</a>
+        <a href="#path" style="--i:1" data-i18n="home.nav.moments">Kilka ważnych momentów</a>
+        <a href="#instagram" style="--i:2" data-i18n="home.nav.work">Wybrane prace</a>
+        <a href="#contact" style="--i:3" data-i18n="home.nav.contact">Napisz do mnie</a>
+        <a href="moj-plan.html" style="--i:4" data-i18n="common.nav.plan">Mój plan</a>
         <a href="#melancholia" data-melancholia-trigger style="--i:5">melancholia</a>
 
         <section class="site-nav-settings" aria-labelledby="site-settings-title">
-          <h2 id="site-settings-title">Ustawienia</h2>
+          <h2 id="site-settings-title" data-i18n="common.nav.settings">Ustawienia</h2>
           <label class="site-setting-toggle" for="settingVisualizer">
-            <span>Wizualizator</span>
+            <span data-i18n="common.settings.visualizer">Wizualizator</span>
             <input id="settingVisualizer" type="checkbox" data-preference="visualizerEnabled">
           </label>
           <label class="site-setting-toggle" for="settingMusic">
-            <span>Muzyka</span>
+            <span data-i18n="common.settings.music">Muzyka</span>
             <input id="settingMusic" type="checkbox" data-preference="musicEnabled">
           </label>
           <label class="site-setting-toggle" for="settingVfx">
-            <span>Efekty wizualne</span>
+            <span data-i18n="common.settings.vfx">Efekty wizualne</span>
             <input id="settingVfx" type="checkbox" data-preference="vfxEnabled">
           </label>
           <label class="site-setting-toggle" for="settingLightMode">
-            <span>Tryb Light — tylko hero</span>
+            <span data-i18n="common.settings.light">Tryb Light — tylko hero</span>
             <input id="settingLightMode" type="checkbox" data-preference="lightModeEnabled">
           </label>
           <label class="site-setting-volume" for="settingMusicVolume">
-            <span>Głośność muzyki</span>
+            <span data-i18n="common.settings.volume">Głośność muzyki</span>
             <input id="settingMusicVolume" type="range" min="0" max="1" step="0.01" data-preference="volume">
           </label>
         </section>
@@ -164,8 +169,8 @@
       </div>
     </nav>
 
-    <div class="media-controls" aria-label="Sterowanie animacją">
-      <button class="media-button play-button" type="button" aria-label="Wstrzymaj animację" aria-pressed="false">
+    <div class="media-controls" aria-label="Sterowanie animacją" data-i18n-aria-label="common.media.controls">
+      <button class="media-button play-button" type="button" aria-label="Wstrzymaj animację" data-i18n-aria-label="common.media.pause" aria-pressed="false">
         <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
           <path class="pause-icon" d="M6.5 4v12M13.5 4v12" />
           <path class="play-icon" d="m7 4.5 8 5.5-8 5.5z" />
@@ -173,7 +178,7 @@
       </button>
     </div>
 
-    <button class="media-button sound-button" type="button" aria-label="Wycisz muzykę" aria-pressed="false">
+    <button class="media-button sound-button" type="button" aria-label="Wycisz muzykę" data-i18n-aria-label="common.sound.mute" aria-pressed="false">
       <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3 8v4h3l4 3V5L6 8H3z" />
         <path class="sound-wave" d="M13 8.5c1 1 1 2 0 3M15 6.5c2 2 2 5 0 7" />
@@ -182,56 +187,56 @@
     </button>
 
     <section class="intro" aria-labelledby="intro-title">
-      <p class="eyebrow">Ciekawość wciąż otwiera nowe karty</p>
+      <p class="eyebrow" data-i18n="home.intro.tagline">Ciekawość wciąż otwiera nowe karty</p>
         <h1 id="intro-title">Dawid Jagóra</h1>
     </section>
 
-      <a class="intro-link" href="#about">Poznaj mnie</a>
+      <a class="intro-link" href="#about" data-i18n="home.intro.link">Poznaj mnie</a>
   </main>
   <aside class="light-mode-prompt" id="lightModePrompt" aria-labelledby="lightModePromptTitle" role="status" hidden>
     <div>
-      <h2 id="lightModePromptTitle">Strona działa wolniej?</h2>
-      <p>Możesz włączyć lżejszy widok: bez efektów, tylko z sekcją hero.</p>
+      <h2 id="lightModePromptTitle" data-i18n="home.light.title">Strona działa wolniej?</h2>
+      <p data-i18n="home.light.description">Możesz włączyć lżejszy widok: bez efektów, tylko z sekcją hero.</p>
     </div>
     <div class="light-mode-prompt-actions">
-      <button class="light-mode-prompt-enable" type="button" data-light-mode-enable>Włącz Light</button>
-      <button class="light-mode-prompt-dismiss" type="button" data-light-mode-dismiss>Nie teraz</button>
+      <button class="light-mode-prompt-enable" type="button" data-light-mode-enable data-i18n="home.light.enable">Włącz Light</button>
+      <button class="light-mode-prompt-dismiss" type="button" data-light-mode-dismiss data-i18n="home.light.dismiss">Nie teraz</button>
     </div>
   </aside>
   <canvas class="music-visualizer" aria-hidden="true"></canvas>
-  <aside class="music-player" aria-label="Music player">
+  <aside class="music-player" aria-label="Music player" data-i18n-aria-label="common.music.player">
     <div class="music-player-details" id="musicPlayerDetails" aria-hidden="true" inert>
       <div class="music-player-details-content">
-        <a class="music-player-author" href="https://pixabay.com/pl/music/pu%C5%82apka-elit-motion-trap-motion-619695/" target="_blank" rel="noopener noreferrer">author <span aria-hidden="true">→</span></a>
+        <a class="music-player-author" href="https://pixabay.com/pl/music/pu%C5%82apka-elit-motion-trap-motion-619695/" target="_blank" rel="noopener noreferrer"><span data-i18n="common.music.author">author</span> <span aria-hidden="true">→</span></a>
         <div class="music-player-control-row">
           <div class="music-player-controls">
-            <button class="music-player-button music-player-previous" type="button" aria-label="Previous track">
+            <button class="music-player-button music-player-previous" type="button" aria-label="Previous track" data-i18n-aria-label="common.music.previous">
               <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M5 4h2v12H5zm10 0v12L7 10z" /></svg>
             </button>
-            <button class="music-player-button music-player-toggle" type="button" aria-label="Play music" aria-pressed="false">
+            <button class="music-player-button music-player-toggle" type="button" aria-label="Play music" data-i18n-aria-label="common.music.play" aria-pressed="false">
               <svg class="music-player-play-icon" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="m6 3 11 7-11 7z" /></svg>
               <svg class="music-player-pause-icon" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M5 4h4v12H5zm7 0h4v12h-4z" /></svg>
             </button>
-            <button class="music-player-button music-player-next" type="button" aria-label="Next track">
+            <button class="music-player-button music-player-next" type="button" aria-label="Next track" data-i18n-aria-label="common.music.next">
               <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M13 4h2v12h-2zM5 4l8 6-8 6z" /></svg>
             </button>
           </div>
           <div class="music-player-volume">
-            <button class="music-player-button music-player-mute" type="button" aria-label="Mute music" aria-pressed="false">
+            <button class="music-player-button music-player-mute" type="button" aria-label="Mute music" data-i18n-aria-label="common.music.mute" aria-pressed="false">
               <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2 8v4h3l4 3V5L5 8H2zM12 7c2 1.5 2 4.5 0 6M14 5c3 2.5 3 7.5 0 10" />
                 <path class="music-player-muted-icon" d="m13 8 4 4m0-4-4 4" />
               </svg>
             </button>
-            <input class="music-player-volume-slider" type="range" min="0" max="1" step="0.01" value="0.1" aria-label="Music volume" aria-valuetext="10%">
+            <input class="music-player-volume-slider" type="range" min="0" max="1" step="0.01" value="0.1" aria-label="Music volume" data-i18n-aria-label="common.music.volume" aria-valuetext="10%">
           </div>
         </div>
         <p class="music-player-status" aria-live="polite"></p>
       </div>
     </div>
-    <button class="music-player-expand-toggle" type="button" aria-label="Open music player" aria-expanded="false" aria-controls="musicPlayerDetails">
+    <button class="music-player-expand-toggle" type="button" aria-label="Open music player" data-i18n-aria-label="common.music.open" aria-expanded="false" aria-controls="musicPlayerDetails">
     </button>
-    <a class="music-player-tiktok" href="https://www.tiktok.com/@aw3ry.clips" target="_blank" rel="noopener noreferrer" aria-label="Open TikTok profile @aw3ry.clips">
+    <a class="music-player-tiktok" href="https://www.tiktok.com/@aw3ry.clips" target="_blank" rel="noopener noreferrer" aria-label="Open TikTok profile @aw3ry.clips" data-i18n-aria-label="home.photo.openTikTok">
       <svg viewBox="0 0 28 28" aria-hidden="true" fill="currentColor">
         <path d="M19.589 6.686a4.793 4.793 0 0 1-3.77-4.304V2h-3.156v13.672a2.896 2.896 0 0 1-2.888 2.9 2.896 2.896 0 0 1-2.888-2.9 2.896 2.896 0 0 1 2.888-2.9c.32 0 .63.05.92.15V9.7a6.1 6.1 0 0 0-.92-.07c-4.55 0-8.24 3.7-8.24 8.25s3.69 8.25 8.24 8.25c4.55 0 8.24-3.7 8.24-8.25V11a7.9 7.9 0 0 0 4.64 1.5V9.34a4.8 4.8 0 0 1-3.07-2.65z" />
       </svg>
@@ -267,9 +272,9 @@
       <span class="about-parallax-shape about-parallax-plus" data-parallax-depth="0.83">+</span>
     </div>
     <div class="section-head">
-      <h2 class="section-title" aria-label="Jestem Dawid. Twórcą wizualnym i osobą stojącą za AW3RY.">
-          <span class="about-title-line">Jestem Dawid.</span>
-          <span class="about-title-line">Ciekawość pcha mnie do nowych rzeczy.</span>
+      <h2 class="section-title" aria-label="Jestem Dawid. Twórcą wizualnym i osobą stojącą za AW3RY." data-i18n-aria-label="home.about.aria">
+          <span class="about-title-line" data-i18n="home.about.heading1">Jestem Dawid.</span>
+          <span class="about-title-line" data-i18n="home.about.heading2">Ciekawość pcha mnie do nowych rzeczy.</span>
       </h2>
     </div>
 
@@ -277,38 +282,38 @@
       <div class="about-copy">
         <div class="about-copy-scroll">
           <div class="about-story-panel" id="aboutStoryPanel" aria-labelledby="aboutStoryTitle">
-            <h2 class="visually-hidden" id="aboutStoryTitle" tabindex="-1">Poznaj mnie bliżej</h2>
+            <h2 class="visually-hidden" id="aboutStoryTitle" tabindex="-1" data-i18n="home.story.title">Poznaj mnie bliżej</h2>
             <div class="about-story-grid">
               <section aria-labelledby="aboutStoryWho" data-about-story-parallax="0.22">
-                <h3 class="visually-hidden" id="aboutStoryWho">Kim jestem</h3>
-                <p class="about-story-preview">Kim jestem? Mechatronik z przypadku, który jest jednocześnie fotografem i grafikiem.</p>
+                <h3 class="visually-hidden" id="aboutStoryWho" data-i18n="home.story.who.heading">Kim jestem</h3>
+                <p class="about-story-preview" data-i18n="home.story.who.preview">Kim jestem? Mechatronik z przypadku, który jest jednocześnie fotografem i grafikiem.</p>
                 <div class="about-story-detail" id="aboutStoryWhoDetail" aria-hidden="true" inert>
-                  <p>Do mechatroniki trafiłem trochę przez przypadek. Wybrałem najlepsze technikum w Łodzi i do dziś nie wiem, czy to był plan, czy kosmiczny żart. Mam 19 lat, lubię pracować przy eventach, montuję wideo i projektuję grafiki. W wolnych chwilach gram na gitarze, realizuję własne projekty i prowadzę Instagrama, na którym fotografuję samochody.</p>
+                  <p data-i18n="home.story.who.detail">Do mechatroniki trafiłem trochę przez przypadek. Wybrałem najlepsze technikum w Łodzi i do dziś nie wiem, czy to był plan, czy kosmiczny żart. Mam 19 lat, lubię pracować przy eventach, montuję wideo i projektuję grafiki. W wolnych chwilach gram na gitarze, realizuję własne projekty i prowadzę Instagrama, na którym fotografuję samochody.</p>
                 </div>
                 <button class="about-read-more about-story-toggle" type="button" data-about-story-toggle aria-expanded="false" aria-controls="aboutStoryWhoDetail">
-                  <span data-about-story-toggle-label>Czytaj dalej</span>
+                  <span data-about-story-toggle-label data-i18n="common.readMore">Czytaj dalej</span>
                   <span data-about-story-toggle-icon aria-hidden="true">↗</span>
                 </button>
               </section>
               <section aria-labelledby="aboutStoryWork" data-about-story-parallax="-0.18">
-                <h3 class="visually-hidden" id="aboutStoryWork">Co robię</h3>
-                <p class="about-story-preview">Co robię? Klipuję shoty, montuję wideo i projektuję grafiki, a po godzinach prowadzę moto IG.</p>
+                <h3 class="visually-hidden" id="aboutStoryWork" data-i18n="home.story.work.heading">Co robię</h3>
+                <p class="about-story-preview" data-i18n="home.story.work.preview">Co robię? Klipuję shoty, montuję wideo i projektuję grafiki, a po godzinach prowadzę moto IG.</p>
                 <div class="about-story-detail" id="aboutStoryWorkDetail" aria-hidden="true" inert>
-                  <p>Klipuję shoty i montuję krótkie wideo, takie, które mają sens bez kontekstu i nie nudzą od pierwszej sekundy. Równolegle rozwijam się jako grafik: miniaturki, oprawa, rzeczy, które streamer może wrzucić na kanał bez wstydu. Chcę robić to z ludźmi ze sceny, nie w próżni. Poza tym fotografuję samochody, bo to było moje pierwsze wejście w ten świat i dalej to lubię.</p>
+                  <p data-i18n="home.story.work.detail">Klipuję shoty i montuję krótkie wideo, takie, które mają sens bez kontekstu i nie nudzą od pierwszej sekundy. Równolegle rozwijam się jako grafik: miniaturki, oprawa, rzeczy, które streamer może wrzucić na kanał bez wstydu. Chcę robić to z ludźmi ze sceny, nie w próżni. Poza tym fotografuję samochody, bo to było moje pierwsze wejście w ten świat i dalej to lubię.</p>
                 </div>
                 <button class="about-read-more about-story-toggle" type="button" data-about-story-toggle aria-expanded="false" aria-controls="aboutStoryWorkDetail">
-                  <span data-about-story-toggle-label>Czytaj dalej</span>
+                  <span data-about-story-toggle-label data-i18n="common.readMore">Czytaj dalej</span>
                   <span data-about-story-toggle-icon aria-hidden="true">↗</span>
                 </button>
               </section>
               <section aria-labelledby="aboutStoryFuture" data-about-story-parallax="0.26">
-                <h3 class="visually-hidden" id="aboutStoryFuture">Kim chcę zostać</h3>
-                <p class="about-story-preview">Kim chcę być? W przyszłości chcę zostać content creatorem i streamerem, a przy okazji robić duże eventy dla widzów i chatu.</p>
+                <h3 class="visually-hidden" id="aboutStoryFuture" data-i18n="home.story.future.heading">Kim chcę zostać</h3>
+                <p class="about-story-preview" data-i18n="home.story.future.preview">Kim chcę być? W przyszłości chcę zostać content creatorem i streamerem, a przy okazji robić duże eventy dla widzów i chatu.</p>
                 <div class="about-story-detail" id="aboutStoryFutureDetail" aria-hidden="true" inert>
-                  <p>Sam chcę zostać streamerem i content creatorem, więc wiem, że dobry content to nie tylko obraz, ale ludzie po drugiej stronie ekranu. Chcę współpracować ze streamerami i robić z nimi duże eventy, takie, w których biorą udział widzowie i chatownicy, a nie tylko oglądają z boku. Zależy mi na projektach, które dobrze wyglądają, opowiadają historię i mają konkretny cel.</p>
+                  <p data-i18n="home.story.future.detail">Sam chcę zostać streamerem i content creatorem, więc wiem, że dobry content to nie tylko obraz, ale ludzie po drugiej stronie ekranu. Chcę współpracować ze streamerami i robić z nimi duże eventy, takie, w których biorą udział widzowie i chatownicy, a nie tylko oglądają z boku. Zależy mi na projektach, które dobrze wyglądają, opowiadają historię i mają konkretny cel.</p>
                 </div>
                 <button class="about-read-more about-story-toggle" type="button" data-about-story-toggle aria-expanded="false" aria-controls="aboutStoryFutureDetail">
-                  <span data-about-story-toggle-label>Czytaj dalej</span>
+                  <span data-about-story-toggle-label data-i18n="common.readMore">Czytaj dalej</span>
                   <span data-about-story-toggle-icon aria-hidden="true">↗</span>
                 </button>
               </section>
@@ -332,11 +337,11 @@
       <span data-section-parallax-depth="0.1"></span>
       <span data-section-parallax-depth="0.18"></span>
     </div>
-    <h2 class="visually-hidden" id="future-title">A few plot points from Dawid's life so far</h2>
+    <h2 class="visually-hidden" id="future-title" data-i18n="home.future.heading">A few plot points from Dawid's life so far</h2>
     <div class="future-marquee" aria-hidden="true">
       <div class="future-marquee-track">
-        <span>Try things · learn things · make things · repeat · </span>
-        <span>Try things · learn things · make things · repeat · </span>
+        <span data-i18n="home.future.marquee">Try things · learn things · make things · repeat · </span>
+        <span data-i18n="home.future.marquee">Try things · learn things · make things · repeat · </span>
       </div>
     </div>
     <div class="future-goals-grid">
@@ -349,7 +354,7 @@
               </span>
               <span class="future-goal-platform-name">AW3RY.CLIPS</span>
             </div>
-            <strong data-social-value="—">—</strong><small>LAST 30 DAYS</small>
+            <strong data-social-value="—">—</strong><small data-i18n="home.stats.last30">LAST 30 DAYS</small>
           </div>
         </div>
       </div>
@@ -362,7 +367,7 @@
               </span>
               <span class="future-goal-platform-name">AW3RY.CLIPS</span>
             </div>
-            <strong data-social-value="—">—</strong><small>LAST 30 DAYS</small>
+            <strong data-social-value="—">—</strong><small data-i18n="home.stats.last30">LAST 30 DAYS</small>
           </div>
         </div>
       </div>
@@ -375,7 +380,7 @@
               </span>
               <span class="future-goal-platform-name">AW3RY_CLIPS</span>
             </div>
-            <strong data-social-value="—">—</strong><small>LAST 30 DAYS</small>
+            <strong data-social-value="—">—</strong><small data-i18n="home.stats.last30">LAST 30 DAYS</small>
           </div>
         </div>
       </div>
@@ -388,9 +393,9 @@
               </span>
               <span class="future-goal-platform-name">AW3RY.ART</span>
             </div>
-            <strong data-social-value="—">—</strong><small>TOTAL VIEWS</small>
+            <strong data-social-value="—">—</strong><small data-i18n="home.stats.totalViews">TOTAL VIEWS</small>
           </div>
-          <span class="future-goal-status-note">WAITING FOR THE SEASON</span>
+          <span class="future-goal-status-note" data-i18n="home.stats.waiting">WAITING FOR THE SEASON</span>
         </div>
       </div>
       <div class="future-goal-cell" data-channel-status="archived">
@@ -402,17 +407,17 @@
               </span>
               <span class="future-goal-platform-name">AW3RY</span>
             </div>
-            <strong data-social-value="—">—</strong><small>TOTAL VIEWS</small>
+            <strong data-social-value="—">—</strong><small data-i18n="home.stats.totalViews">TOTAL VIEWS</small>
           </div>
-          <span class="future-goal-status-note">ARCHIVED</span>
+          <span class="future-goal-status-note" data-i18n="home.stats.archived">ARCHIVED</span>
         </div>
       </div>
       <div class="future-goal-cell future-goal-cell--total">
         <div class="future-goal-card future-goal-card--stat">
           <div class="future-goal-stat future-goal-stat--total" data-social-stat="total" data-period="last-30-days">
-            <span class="future-goal-platform-name">ACTIVE TOTAL</span>
+            <span class="future-goal-platform-name" data-i18n="home.stats.activeTotal">ACTIVE TOTAL</span>
             <strong data-social-value="—">—</strong>
-            <small>LAST 30 DAYS</small>
+            <small data-i18n="home.stats.last30">LAST 30 DAYS</small>
           </div>
         </div>
       </div>
@@ -430,12 +435,12 @@
 
   <section class="social-showcase" aria-labelledby="social-showcase-heading">
     <div class="social-showcase-sticky">
-      <h2 class="social-showcase-title" id="social-showcase-heading">Things I’ve made<br>along the way</h2>
+      <h2 class="social-showcase-title" id="social-showcase-heading" data-i18n-html="home.showcase.heading">Things I’ve made<br>along the way</h2>
       <div class="social-combination">
         <span class="social-brand" aria-hidden="true">AW3RY</span>
         <div class="social-list-window">
           <div class="social-title-track" aria-hidden="true"></div>
-          <ul class="visually-hidden" aria-label="Profile społecznościowe AW3RY"></ul>
+          <ul class="visually-hidden" aria-label="Profile społecznościowe AW3RY" data-i18n-aria-label="home.showcase.profiles"></ul>
         </div>
       </div>
     </div>
@@ -443,30 +448,30 @@
 
   <section class="section photography tone-b instagram-feature" id="instagram">
     <div class="section-head">
-      <h2 class="section-title" aria-label="Selected from AW3RY">
-        <span class="about-title-line">Selected from</span>
+      <h2 class="section-title" aria-label="Selected from AW3RY" data-i18n-aria-label="home.selected.heading">
+        <span class="about-title-line" data-i18n="home.selected.line1">Selected from</span>
         <span class="about-title-line">AW3RY</span>
       </h2>
     </div>
     <div class="instagram-layout-preserver">
       <div class="instagram-layout-grid">
         <article class="instagram-layout-item" data-instagram-parallax="0.22">
-          <a class="instagram-post" href="gallery.html" aria-label="View photography in the gallery">
-            <img loading="lazy" src="assets/images/Photography.webp" alt="Beige Lexus LS400 automotive photography">
-            <div class="instagram-layout-caption">Photography</div>
+          <a class="instagram-post" href="gallery.html" aria-label="View photography in the gallery" data-i18n-aria-label="home.photo.openGallery">
+            <img loading="lazy" src="assets/images/Photography.webp" alt="Beige Lexus LS400 automotive photography" data-i18n-alt="home.photo.photographyAlt">
+            <div class="instagram-layout-caption" data-i18n="home.photo.photography">Photography</div>
           </a>
         </article>
         <article class="instagram-layout-item instagram-layout-item--coming-soon" data-instagram-parallax="0.46">
           <div class="instagram-post">
-            <img loading="lazy" src="assets/images/Fanart.png" alt="Fanart illustration with lettering for Kasia and Emily">
-            <div class="instagram-layout-caption">Fanart</div>
-            <div class="coming-soon-label">Coming soon</div>
+            <img loading="lazy" src="assets/images/Fanart.png" alt="Fanart illustration with lettering for Kasia and Emily" data-i18n-alt="home.photo.fanartAlt">
+            <div class="instagram-layout-caption" data-i18n="home.photo.fanart">Fanart</div>
+            <div class="coming-soon-label" data-i18n="home.photo.comingSoon">Coming soon</div>
           </div>
         </article>
         <article class="instagram-layout-item" data-instagram-parallax="0.3">
-          <a class="instagram-post" href="https://www.tiktok.com/@aw3ry.clips" target="_blank" rel="noopener noreferrer" aria-label="Open AW3RY.CLIPS on TikTok">
-            <img loading="lazy" src="assets/images/shorts.webp" alt="AW3RY Clips title card">
-            <div class="instagram-layout-caption">Shorts</div>
+          <a class="instagram-post" href="https://www.tiktok.com/@aw3ry.clips" target="_blank" rel="noopener noreferrer" aria-label="Open AW3RY.CLIPS on TikTok" data-i18n-aria-label="home.photo.openTikTok">
+            <img loading="lazy" src="assets/images/shorts.webp" alt="AW3RY Clips title card" data-i18n-alt="home.photo.shortsAlt">
+            <div class="instagram-layout-caption" data-i18n="home.photo.shorts">Shorts</div>
           </a>
         </article>
       </div>
@@ -492,13 +497,13 @@
     </div>
     <div class="closing-atmosphere-content">
     <section class="section services tone-a" id="services">
-      <a class="services-gallery-link about-read-more cursor-glow-target" href="gallery.html" aria-label="Check out the AW3RY gallery">
+      <a class="services-gallery-link about-read-more cursor-glow-target" href="gallery.html" aria-label="Check out the AW3RY gallery" data-i18n-aria-label="home.gallery.ctaLabel">
         <svg class="services-gallery-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <rect x="3" y="3" width="18" height="18" rx="1.5"></rect>
           <circle cx="8.5" cy="8.5" r="1.5"></circle>
           <path d="m21 15-5-5L5 21"></path>
         </svg>
-        <span>Check out the gallery</span>
+        <span data-i18n="home.gallery.cta">Check out the gallery</span>
         <span class="services-gallery-arrow" aria-hidden="true">↗</span>
       </a>
     </section>
@@ -515,17 +520,17 @@
         <span class="contact-circle contact-circle--right" data-section-parallax-depth="0.3"></span>
       </div>
       <div class="contact-inner">
-        <h2 class="contact-title">Want to work<br>with me?</h2>
+        <h2 class="contact-title"><span data-i18n="home.contact.heading1">Want to work</span><br><span data-i18n="home.contact.heading2">with me?</span></h2>
         <a href="mailto:AW3RY.art@gmail.com" class="contact-email about-read-more cursor-glow-target">AW3RY.art@gmail.com</a>
 
         <div class="contact-links">
           <div>
-            <p class="section-eyebrow">Dawid</p>
+            <p class="section-eyebrow" data-i18n="home.contact.person">Dawid</p>
             <a href="https://www.instagram.com/aw3ry.private/" target="_blank" rel="noopener">Instagram</a>
             <a href="https://www.linkedin.com/in/dawidjag%C3%B3ra/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
           <div>
-            <p class="section-eyebrow">AW3RY</p>
+            <p class="section-eyebrow" data-i18n="home.contact.brand">AW3RY</p>
             <a href="https://www.instagram.com/aw3ry.art/" target="_blank" rel="noopener">Instagram</a>
             <a href="https://www.tiktok.com/@aw3ry.clips" target="_blank" rel="noopener">TikTok</a>
           </div>
@@ -534,11 +539,12 @@
     </section>
 
     <footer class="site-footer">
-      <p>© <span id="year"></span> AW3RY / Dawid, Łódź.</p>
+      <p>© <span id="year"></span> <span data-i18n="home.footer.rest">AW3RY / Dawid, Łódź.</span></p>
     </footer>
     </div>
   </div>
   <script src="gallery/assets/files/gallery-data.js"></script>
+  <script src="js/language.js"></script>
   <script src="js/main.js"></script>
   <script>
     const siteHeader = document.querySelector('.site-header');
@@ -558,12 +564,21 @@
         hero.classList.toggle('is-animation-paused', isPaused);
         hero.classList.toggle('is-animation-running', !isPaused);
         playButton.setAttribute('aria-pressed', String(isPaused));
-        playButton.setAttribute('aria-label', isPaused ? 'Odtwórz animację' : 'Wstrzymaj animację');
+        playButton.setAttribute(
+          'aria-label',
+          window.aw3ryI18n.t(isPaused ? 'common.media.play' : 'common.media.pause')
+        );
       };
 
       setAnimationPaused(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       playButton.addEventListener('click', () => {
         setAnimationPaused(!hero.classList.contains('is-animation-paused'));
+      });
+      document.addEventListener('aw3ry:language-changed', () => {
+        playButton.setAttribute(
+          'aria-label',
+          window.aw3ryI18n.t(hero.classList.contains('is-animation-paused') ? 'common.media.play' : 'common.media.pause')
+        );
       });
     }
   </script>
